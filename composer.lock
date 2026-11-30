@@ -249,16 +249,16 @@
         },
         {
             "name": "inc2734/wp-contents-outline",
-            "version": "5.3.7",
+            "version": "5.3.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-contents-outline.git",
-                "reference": "a7431178ac0f3b976f9992e17e09355b1cbd289d"
+                "reference": "8f865c7277014c29792b7761f8c9540daad6675e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-contents-outline/zipball/a7431178ac0f3b976f9992e17e09355b1cbd289d",
-                "reference": "a7431178ac0f3b976f9992e17e09355b1cbd289d",
+                "url": "https://api.github.com/repos/inc2734/wp-contents-outline/zipball/8f865c7277014c29792b7761f8c9540daad6675e",
+                "reference": "8f865c7277014c29792b7761f8c9540daad6675e",
                 "shasum": ""
             },
             "require": {
@@ -291,9 +291,9 @@
             "description": "A library for WordPress. This adds contents outline of the post.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-contents-outline/issues",
-                "source": "https://github.com/inc2734/wp-contents-outline/tree/5.3.7"
+                "source": "https://github.com/inc2734/wp-contents-outline/tree/5.3.9"
             },
-            "time": "2026-10-25T02:42:23+00:00"
+            "time": "2026-11-30T07:00:15+00:00"
         },
         {
             "name": "inc2734/wp-custom-css-to-editor",
