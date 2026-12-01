@@ -21,14 +21,15 @@ $args = wp_parse_args(
 	)
 );
 
-if ( ! $args['_buttons'] ) {
+$buttons = array_diff( (array) $args['_buttons'], array( 'pocket' ) );
+if ( ! $buttons ) {
 	return;
 }
 ?>
 
 <div class="wp-share-buttons wp-share-buttons--<?php echo esc_attr( get_option( 'mwt-share-buttons-type' ) ); ?>">
 	<ul class="wp-share-buttons__list">
-		<?php foreach ( $args['_buttons'] as $button ) : ?>
+		<?php foreach ( $buttons as $button ) : ?>
 			<?php
 			$share_button = do_shortcode(
 				sprintf(
