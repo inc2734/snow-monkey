@@ -12,7 +12,11 @@ class Page_Header_Test extends WP_UnitTestCase {
 	protected function _get_page_header_class() {
 		$class = new ReflectionClass( '\Framework\Helper' );
 		$method = $class->getMethod( '_get_page_header_class' );
-		$method->setAccessible( true );
+
+		if ( PHP_VERSION_ID < 80100 ) {
+			$method->setAccessible( true );
+		}
+
 		return $method->invokeArgs( null, [] );
 	}
 

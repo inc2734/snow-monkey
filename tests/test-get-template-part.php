@@ -106,7 +106,7 @@ class GetTemplatePartTest extends WP_UnitTestCase {
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
 	 */
-	public function name() {
+	public function test_passes_template_name_to_render_vars() {
 		add_filter(
 			'snow_monkey_get_template_part_args',
 			function( $args ) {
