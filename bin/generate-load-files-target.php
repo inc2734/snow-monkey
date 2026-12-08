@@ -7,12 +7,7 @@
 
 use Framework\Helper;
 
-require_once( '../../../wp-load.php' );
-
-$theme = wp_get_theme( get_template() );
-if ( 'snow-monkey' !== $theme->template && 'snow-monkey/resources' !== $theme->template ) {
-	throw new Exception( 'generate-load-files-target: This is not the snow monkey theme. The currently enabled theme is ' . get_stylesheet() . '.' );
-}
+require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 /**
  * Generate php file for Helper::load_files().
@@ -26,14 +21,14 @@ function generate_load_files_target( $directory_slug, $exclude_underscore = fals
 		return false;
 	}
 
-	$template_directory = get_template_directory();
+	$template_directory = dirname( __DIR__ );
 	$directory_slug     = ltrim( $directory_slug, DIRECTORY_SEPARATOR );
 	$directory          = $template_directory . DIRECTORY_SEPARATOR . $directory_slug;
 	$files              = Helper::get_files( $directory, $exclude_underscore );
 
 	$save_dir = $template_directory . '/assets/load-files-target';
-	if ( ! file_exists( $save_dir ) ) {
-		wp_mkdir_p( $save_dir );
+	if ( ! is_dir( $save_dir ) ) {
+		mkdir( $save_dir, 0755, true );
 	}
 	if ( ! is_writable( $save_dir ) ) {
 		throw new Exception( 'generate-load-files-target: The directory isn\'t writable. ' . print_r( stat( $save_dir ), true ) );
@@ -48,9 +43,25 @@ function generate_load_files_target( $directory_slug, $exclude_underscore = fals
 		return false;
 	}
 
+	usort(
+		$files,
+		static function ( $first, $second ) {
+			$depth_order = substr_count( $first, DIRECTORY_SEPARATOR ) <=> substr_count( $second, DIRECTORY_SEPARATOR );
+			if ( 0 !== $depth_order ) {
+				return $depth_order;
+			}
+
+			// Compare directory names before descending into their contents.
+			return strcmp(
+				str_replace( DIRECTORY_SEPARATOR, "\0", $first ),
+				str_replace( DIRECTORY_SEPARATOR, "\0", $second )
+			);
+		}
+	);
+
 	$files = array_map(
 		function( $file ) use ( $template_directory ) {
-			return str_replace( array( trailingslashit( $template_directory ), '.php' ), '', $file );
+			return str_replace( array( $template_directory . DIRECTORY_SEPARATOR, '.php' ), '', $file );
 		},
 		$files
 	);
