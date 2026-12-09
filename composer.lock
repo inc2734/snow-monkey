@@ -51,32 +51,34 @@
                 "issues": "https://github.com/inc2734/wp-adsense/issues",
                 "source": "https://github.com/inc2734/wp-adsense/tree/1.0.1"
             },
-            "time": "2020-02-04T04:08:16+00:00"
+            "time": "2020-02-04T04:08:16+00:00",
+            "published-time": "2020-02-04T04:08:34+00:00"
         },
         {
             "name": "inc2734/wp-awesome-components",
-            "version": "1.0.9",
+            "version": "1.0.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-awesome-components.git",
-                "reference": "0b49ac530601369576a14bf5fe32a1e48f9a33c3"
+                "reference": "cceff0dc27b611813e7a831d278f4d1167a0b50a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-awesome-components/zipball/0b49ac530601369576a14bf5fe32a1e48f9a33c3",
-                "reference": "0b49ac530601369576a14bf5fe32a1e48f9a33c3",
+                "url": "https://api.github.com/repos/inc2734/wp-awesome-components/zipball/cceff0dc27b611813e7a831d278f4d1167a0b50a",
+                "reference": "cceff0dc27b611813e7a831d278f4d1167a0b50a",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.6"
             },
             "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.4.3",
-                "phpcompatibility/phpcompatibility-wp": "*",
-                "phpmd/phpmd": "2.*",
-                "phpunit/phpunit": "7.*",
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+                "phpcompatibility/phpcompatibility-wp": "^2.1.8",
+                "phpmd/phpmd": "^2.15",
+                "phpunit/phpunit": "^9.6",
                 "squizlabs/php_codesniffer": "*",
-                "wp-coding-standards/wpcs": "*"
+                "wp-coding-standards/wpcs": "^3.4.1",
+                "yoast/phpunit-polyfills": "^1.1"
             },
             "type": "library",
             "autoload": {
@@ -97,29 +99,30 @@
             "description": "A library to add some awesome components for WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-awesome-components/issues",
-                "source": "https://github.com/inc2734/wp-awesome-components/tree/1.0.9"
+                "source": "https://github.com/inc2734/wp-awesome-components/tree/1.0.10"
             },
-            "time": "2020-02-04T04:35:04+00:00"
+            "time": "2026-12-08T03:42:21+00:00",
+            "published-time": "2026-12-08T03:42:37+00:00"
         },
         {
             "name": "inc2734/wp-awesome-widgets",
-            "version": "17.0.3",
+            "version": "17.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-awesome-widgets.git",
-                "reference": "e3c2706b29ebdb94f5a8e1e53853154c429352d6"
+                "reference": "5e994b5af03c194e208ecef11812ae482e8713ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-awesome-widgets/zipball/e3c2706b29ebdb94f5a8e1e53853154c429352d6",
-                "reference": "e3c2706b29ebdb94f5a8e1e53853154c429352d6",
+                "url": "https://api.github.com/repos/inc2734/wp-awesome-widgets/zipball/5e994b5af03c194e208ecef11812ae482e8713ac",
+                "reference": "5e994b5af03c194e208ecef11812ae482e8713ac",
                 "shasum": ""
             },
             "require": {
                 "inc2734/wp-adsense": "^1.0",
                 "inc2734/wp-contents-outline": "^5.1",
                 "inc2734/wp-plugin-view-controller": "^1.1",
-                "inc2734/wp-profile-box": "^2.3",
+                "inc2734/wp-profile-box": "^2.6",
                 "php": ">=7.4"
             },
             "require-dev": {
@@ -148,22 +151,23 @@
             "description": "A library to add some awesome widgets for WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-awesome-widgets/issues",
-                "source": "https://github.com/inc2734/wp-awesome-widgets/tree/17.0.3"
+                "source": "https://github.com/inc2734/wp-awesome-widgets/tree/17.0.5"
             },
-            "time": "2026-10-25T03:23:21+00:00"
+            "time": "2026-12-02T05:04:33+00:00",
+            "published-time": "2026-12-02T05:16:08+00:00"
         },
         {
             "name": "inc2734/wp-basis",
-            "version": "14.0.1",
+            "version": "14.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-basis.git",
-                "reference": "3338a88f9e370c4587894f2ac8a51e553059b2b3"
+                "reference": "619ea7d1785b390b193f3234cc2fecbd4ff6a797"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-basis/zipball/3338a88f9e370c4587894f2ac8a51e553059b2b3",
-                "reference": "3338a88f9e370c4587894f2ac8a51e553059b2b3",
+                "url": "https://api.github.com/repos/inc2734/wp-basis/zipball/619ea7d1785b390b193f3234cc2fecbd4ff6a797",
+                "reference": "619ea7d1785b390b193f3234cc2fecbd4ff6a797",
                 "shasum": ""
             },
             "require": {
@@ -195,22 +199,23 @@
             "description": "This library customizes HTML to use sass-basis in WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-basis/issues",
-                "source": "https://github.com/inc2734/wp-basis/tree/14.0.1"
+                "source": "https://github.com/inc2734/wp-basis/tree/14.0.2"
             },
-            "time": "2026-10-26T06:36:34+00:00"
+            "time": "2026-11-27T05:20:30+00:00",
+            "published-time": "2026-11-27T05:33:56+00:00"
         },
         {
             "name": "inc2734/wp-breadcrumbs",
-            "version": "3.1.10",
+            "version": "3.1.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-breadcrumbs.git",
-                "reference": "08e1c933708894f6955f4dc65a0d16faee2bd948"
+                "reference": "831ced97b0c50a05e879644e586128f04b951357"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-breadcrumbs/zipball/08e1c933708894f6955f4dc65a0d16faee2bd948",
-                "reference": "08e1c933708894f6955f4dc65a0d16faee2bd948",
+                "url": "https://api.github.com/repos/inc2734/wp-breadcrumbs/zipball/831ced97b0c50a05e879644e586128f04b951357",
+                "reference": "831ced97b0c50a05e879644e586128f04b951357",
                 "shasum": ""
             },
             "require": {
@@ -243,22 +248,23 @@
             "description": "A library for WordPress breadcrumbs.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-breadcrumbs/issues",
-                "source": "https://github.com/inc2734/wp-breadcrumbs/tree/3.1.10"
+                "source": "https://github.com/inc2734/wp-breadcrumbs/tree/3.1.11"
             },
-            "time": "2026-10-25T10:00:03+00:00"
+            "time": "2026-11-27T05:59:58+00:00",
+            "published-time": "2026-11-27T06:04:05+00:00"
         },
         {
             "name": "inc2734/wp-contents-outline",
-            "version": "5.3.9",
+            "version": "5.3.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-contents-outline.git",
-                "reference": "8f865c7277014c29792b7761f8c9540daad6675e"
+                "reference": "cc1c52dc639f9fc06435c784081a49d9c7252209"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-contents-outline/zipball/8f865c7277014c29792b7761f8c9540daad6675e",
-                "reference": "8f865c7277014c29792b7761f8c9540daad6675e",
+                "url": "https://api.github.com/repos/inc2734/wp-contents-outline/zipball/cc1c52dc639f9fc06435c784081a49d9c7252209",
+                "reference": "cc1c52dc639f9fc06435c784081a49d9c7252209",
                 "shasum": ""
             },
             "require": {
@@ -268,7 +274,7 @@
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
                 "phpcompatibility/phpcompatibility-wp": "*",
-                "phpunit/phpunit": "^9.6",
+                "phpunit/phpunit": "^9.6.39",
                 "wp-coding-standards/wpcs": "^3.1",
                 "yoast/phpunit-polyfills": "^2.0"
             },
@@ -291,22 +297,23 @@
             "description": "A library for WordPress. This adds contents outline of the post.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-contents-outline/issues",
-                "source": "https://github.com/inc2734/wp-contents-outline/tree/5.3.9"
+                "source": "https://github.com/inc2734/wp-contents-outline/tree/5.3.11"
             },
-            "time": "2026-11-30T07:00:15+00:00"
+            "time": "2026-12-04T06:49:30+00:00",
+            "published-time": "2026-12-04T07:02:40+00:00"
         },
         {
             "name": "inc2734/wp-custom-css-to-editor",
-            "version": "0.1.8",
+            "version": "0.1.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-custom-css-to-editor.git",
-                "reference": "b0f6aa0629c8340efc603dcc0bd8151ff44958f9"
+                "reference": "442772a6ad5b69358d414329070e355a681fb746"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-custom-css-to-editor/zipball/b0f6aa0629c8340efc603dcc0bd8151ff44958f9",
-                "reference": "b0f6aa0629c8340efc603dcc0bd8151ff44958f9",
+                "url": "https://api.github.com/repos/inc2734/wp-custom-css-to-editor/zipball/442772a6ad5b69358d414329070e355a681fb746",
+                "reference": "442772a6ad5b69358d414329070e355a681fb746",
                 "shasum": ""
             },
             "require": {
@@ -340,22 +347,23 @@
             ],
             "support": {
                 "issues": "https://github.com/inc2734/wp-custom-css-to-editor/issues",
-                "source": "https://github.com/inc2734/wp-custom-css-to-editor/tree/0.1.8"
+                "source": "https://github.com/inc2734/wp-custom-css-to-editor/tree/0.1.9"
             },
-            "time": "2026-10-25T03:00:38+00:00"
+            "time": "2026-11-30T08:38:53+00:00",
+            "published-time": "2026-11-30T08:40:14+00:00"
         },
         {
             "name": "inc2734/wp-customizer-framework",
-            "version": "11.1.0",
+            "version": "11.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-customizer-framework.git",
-                "reference": "aee9060aebe81c5ffab29272a7d791ac83b335d9"
+                "reference": "9e9d053870070fb8bc60dfb5d6f59e295c209a1d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-customizer-framework/zipball/aee9060aebe81c5ffab29272a7d791ac83b335d9",
-                "reference": "aee9060aebe81c5ffab29272a7d791ac83b335d9",
+                "url": "https://api.github.com/repos/inc2734/wp-customizer-framework/zipball/9e9d053870070fb8bc60dfb5d6f59e295c209a1d",
+                "reference": "9e9d053870070fb8bc60dfb5d6f59e295c209a1d",
                 "shasum": ""
             },
             "require": {
@@ -388,22 +396,23 @@
             "description": "A library for WordPress Customizer.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-customizer-framework/issues",
-                "source": "https://github.com/inc2734/wp-customizer-framework/tree/11.1.0"
+                "source": "https://github.com/inc2734/wp-customizer-framework/tree/11.1.1"
             },
-            "time": "2026-11-13T05:31:11+00:00"
+            "time": "2026-11-30T09:12:03+00:00",
+            "published-time": "2026-11-30T09:12:30+00:00"
         },
         {
             "name": "inc2734/wp-github-theme-updater",
-            "version": "3.1.19",
+            "version": "3.1.20",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-github-theme-updater.git",
-                "reference": "5bd508753b2ff95c6563895b62d6440e565ea5f0"
+                "reference": "dceb8183f152093c283bd47032236b52c1076f22"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-github-theme-updater/zipball/5bd508753b2ff95c6563895b62d6440e565ea5f0",
-                "reference": "5bd508753b2ff95c6563895b62d6440e565ea5f0",
+                "url": "https://api.github.com/repos/inc2734/wp-github-theme-updater/zipball/dceb8183f152093c283bd47032236b52c1076f22",
+                "reference": "dceb8183f152093c283bd47032236b52c1076f22",
                 "shasum": ""
             },
             "require": {
@@ -435,22 +444,23 @@
             "description": "A library for WordPress that automatic theme updater with GitHub API.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-github-theme-updater/issues",
-                "source": "https://github.com/inc2734/wp-github-theme-updater/tree/3.1.19"
+                "source": "https://github.com/inc2734/wp-github-theme-updater/tree/3.1.20"
             },
-            "time": "2026-10-26T01:43:09+00:00"
+            "time": "2026-11-30T13:04:43+00:00",
+            "published-time": "2026-11-30T13:18:21+00:00"
         },
         {
             "name": "inc2734/wp-helper",
-            "version": "1.0.5",
+            "version": "1.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-helper.git",
-                "reference": "f3b9bf1f75594f4b0605949228cfcb9f2bd4c9ff"
+                "reference": "7195a2aaec5e4df0c83b919c613dda7136a7bbc3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-helper/zipball/f3b9bf1f75594f4b0605949228cfcb9f2bd4c9ff",
-                "reference": "f3b9bf1f75594f4b0605949228cfcb9f2bd4c9ff",
+                "url": "https://api.github.com/repos/inc2734/wp-helper/zipball/7195a2aaec5e4df0c83b919c613dda7136a7bbc3",
+                "reference": "7195a2aaec5e4df0c83b919c613dda7136a7bbc3",
                 "shasum": ""
             },
             "require": {
@@ -484,22 +494,23 @@
             ],
             "support": {
                 "issues": "https://github.com/inc2734/wp-helper/issues",
-                "source": "https://github.com/inc2734/wp-helper/tree/1.0.5"
+                "source": "https://github.com/inc2734/wp-helper/tree/1.0.6"
             },
-            "time": "2026-10-25T04:21:01+00:00"
+            "time": "2026-11-30T14:12:45+00:00",
+            "published-time": "2026-11-30T14:17:04+00:00"
         },
         {
             "name": "inc2734/wp-like-me-box",
-            "version": "5.0.2",
+            "version": "5.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-like-me-box.git",
-                "reference": "0d61f4b0826d80d8c3ef7ff5f0d9f811422f58d6"
+                "reference": "8d30b369e76786aabf970d2f493c36b941f194da"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-like-me-box/zipball/0d61f4b0826d80d8c3ef7ff5f0d9f811422f58d6",
-                "reference": "0d61f4b0826d80d8c3ef7ff5f0d9f811422f58d6",
+                "url": "https://api.github.com/repos/inc2734/wp-like-me-box/zipball/8d30b369e76786aabf970d2f493c36b941f194da",
+                "reference": "8d30b369e76786aabf970d2f493c36b941f194da",
                 "shasum": ""
             },
             "require": {
@@ -508,6 +519,7 @@
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
                 "phpcompatibility/phpcompatibility-wp": "*",
+                "phpunit/phpunit": "^9.6.39",
                 "wp-coding-standards/wpcs": "^3.1",
                 "yoast/phpunit-polyfills": "^2.0"
             },
@@ -530,22 +542,23 @@
             "description": "A library for WordPress that added Facebook like me box for article.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-like-me-box/issues",
-                "source": "https://github.com/inc2734/wp-like-me-box/tree/5.0.2"
+                "source": "https://github.com/inc2734/wp-like-me-box/tree/5.0.4"
             },
-            "time": "2024-11-05T13:12:39+00:00"
+            "time": "2026-12-04T07:20:49+00:00",
+            "published-time": "2026-12-04T07:22:05+00:00"
         },
         {
             "name": "inc2734/wp-oembed-blog-card",
-            "version": "14.1.0",
+            "version": "14.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-oembed-blog-card.git",
-                "reference": "1b8a7fc58b701fa3040a9f4a42995176c8eb94c2"
+                "reference": "a3283d2356d4e1695de2365aea9324a37a990158"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-oembed-blog-card/zipball/1b8a7fc58b701fa3040a9f4a42995176c8eb94c2",
-                "reference": "1b8a7fc58b701fa3040a9f4a42995176c8eb94c2",
+                "url": "https://api.github.com/repos/inc2734/wp-oembed-blog-card/zipball/a3283d2356d4e1695de2365aea9324a37a990158",
+                "reference": "a3283d2356d4e1695de2365aea9324a37a990158",
                 "shasum": ""
             },
             "require": {
@@ -554,8 +567,9 @@
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
                 "phpcompatibility/phpcompatibility-wp": "*",
+                "phpunit/phpunit": "^9.6",
                 "wp-coding-standards/wpcs": "^3.1",
-                "yoast/phpunit-polyfills": "^1.0"
+                "yoast/phpunit-polyfills": "^2.0"
             },
             "type": "library",
             "autoload": {
@@ -576,9 +590,10 @@
             "description": "A library for WordPress oEmbed Blog Card.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-oembed-blog-card/issues",
-                "source": "https://github.com/inc2734/wp-oembed-blog-card/tree/14.1.0"
+                "source": "https://github.com/inc2734/wp-oembed-blog-card/tree/14.1.1"
             },
-            "time": "2025-10-30T04:14:42+00:00"
+            "time": "2026-11-30T15:27:06+00:00",
+            "published-time": "2026-11-30T15:31:25+00:00"
         },
         {
             "name": "inc2734/wp-ogp",
@@ -626,20 +641,21 @@
                 "issues": "https://github.com/inc2734/wp-ogp/issues",
                 "source": "https://github.com/inc2734/wp-ogp/tree/2.0.4"
             },
-            "time": "2026-10-25T13:07:31+00:00"
+            "time": "2026-10-25T13:07:31+00:00",
+            "published-time": "2026-10-25T13:11:10+00:00"
         },
         {
             "name": "inc2734/wp-page-speed-optimization",
-            "version": "3.0.12",
+            "version": "3.0.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-page-speed-optimization.git",
-                "reference": "511c65336c03e871239b306d8ac352a275f0efd0"
+                "reference": "50419c80a422b3efdcd1d3241a3fbeed823ee523"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-page-speed-optimization/zipball/511c65336c03e871239b306d8ac352a275f0efd0",
-                "reference": "511c65336c03e871239b306d8ac352a275f0efd0",
+                "url": "https://api.github.com/repos/inc2734/wp-page-speed-optimization/zipball/50419c80a422b3efdcd1d3241a3fbeed823ee523",
+                "reference": "50419c80a422b3efdcd1d3241a3fbeed823ee523",
                 "shasum": ""
             },
             "require": {
@@ -671,34 +687,36 @@
             "description": "A library for WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-page-speed-optimization/issues",
-                "source": "https://github.com/inc2734/wp-page-speed-optimization/tree/3.0.12"
+                "source": "https://github.com/inc2734/wp-page-speed-optimization/tree/3.0.13"
             },
-            "time": "2026-10-26T00:45:35+00:00"
+            "time": "2026-12-01T04:48:09+00:00",
+            "published-time": "2026-12-01T05:03:50+00:00"
         },
         {
             "name": "inc2734/wp-plugin-view-controller",
-            "version": "1.1.1",
+            "version": "1.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-plugin-view-controller.git",
-                "reference": "35b9071002fd467701a7e9c87d463e573e61f197"
+                "reference": "431f4dc1da409db104c7841ae5eecd6396db4843"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-plugin-view-controller/zipball/35b9071002fd467701a7e9c87d463e573e61f197",
-                "reference": "35b9071002fd467701a7e9c87d463e573e61f197",
+                "url": "https://api.github.com/repos/inc2734/wp-plugin-view-controller/zipball/431f4dc1da409db104c7841ae5eecd6396db4843",
+                "reference": "431f4dc1da409db104c7841ae5eecd6396db4843",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.6"
+                "php": ">=7.4"
             },
             "require-dev": {
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.7",
-                "phpcompatibility/php-compatibility": "^9.3",
-                "sirbrillig/phpcs-variable-analysis": "^2.8",
-                "squizlabs/php_codesniffer": "^3.5",
-                "wp-coding-standards/wpcs": "^2.2",
-                "wp-phpunit/wp-phpunit": "^5.5"
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.2.1",
+                "phpcompatibility/php-compatibility": "^9.3.5",
+                "phpunit/phpunit": "9.6.39",
+                "sirbrillig/phpcs-variable-analysis": "^2.13.0",
+                "squizlabs/php_codesniffer": "^3.13.6",
+                "wp-coding-standards/wpcs": "^3.4.1",
+                "yoast/phpunit-polyfills": "2.0.5"
             },
             "type": "library",
             "autoload": {
@@ -718,22 +736,23 @@
             ],
             "support": {
                 "issues": "https://github.com/inc2734/wp-plugin-view-controller/issues",
-                "source": "https://github.com/inc2734/wp-plugin-view-controller/tree/1.1.1"
+                "source": "https://github.com/inc2734/wp-plugin-view-controller/tree/1.1.3"
             },
-            "time": "2020-11-17T17:30:37+00:00"
+            "time": "2026-12-04T06:07:12+00:00",
+            "published-time": "2026-12-04T06:14:20+00:00"
         },
         {
             "name": "inc2734/wp-profile-box",
-            "version": "2.6.2",
+            "version": "2.6.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-profile-box.git",
-                "reference": "054021eabf14f7319ee7f2a22c123d6b2cd6b621"
+                "reference": "8213ea961c1c975c98cd71b32f503021d7b190fa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-profile-box/zipball/054021eabf14f7319ee7f2a22c123d6b2cd6b621",
-                "reference": "054021eabf14f7319ee7f2a22c123d6b2cd6b621",
+                "url": "https://api.github.com/repos/inc2734/wp-profile-box/zipball/8213ea961c1c975c98cd71b32f503021d7b190fa",
+                "reference": "8213ea961c1c975c98cd71b32f503021d7b190fa",
                 "shasum": ""
             },
             "require": {
@@ -766,22 +785,23 @@
             "description": "A library to add profile box for WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-profile-box/issues",
-                "source": "https://github.com/inc2734/wp-profile-box/tree/2.6.2"
+                "source": "https://github.com/inc2734/wp-profile-box/tree/2.6.3"
             },
-            "time": "2026-10-25T07:10:13+00:00"
+            "time": "2026-12-01T05:31:50+00:00",
+            "published-time": "2026-12-01T05:41:43+00:00"
         },
         {
             "name": "inc2734/wp-pure-css-gallery",
-            "version": "3.0.2",
+            "version": "3.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-pure-css-gallery.git",
-                "reference": "b610f684896eee33662216e2449b97e9cc1a9b6f"
+                "reference": "992620669339fc863d503cfb4ad4ea06afea115d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-pure-css-gallery/zipball/b610f684896eee33662216e2449b97e9cc1a9b6f",
-                "reference": "b610f684896eee33662216e2449b97e9cc1a9b6f",
+                "url": "https://api.github.com/repos/inc2734/wp-pure-css-gallery/zipball/992620669339fc863d503cfb4ad4ea06afea115d",
+                "reference": "992620669339fc863d503cfb4ad4ea06afea115d",
                 "shasum": ""
             },
             "require": {
@@ -814,22 +834,23 @@
             "description": "A library to change WordPress gallery to pure css gallery.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-pure-css-gallery/issues",
-                "source": "https://github.com/inc2734/wp-pure-css-gallery/tree/3.0.2"
+                "source": "https://github.com/inc2734/wp-pure-css-gallery/tree/3.0.3"
             },
-            "time": "2026-10-25T16:52:39+00:00"
+            "time": "2026-12-01T07:30:33+00:00",
+            "published-time": "2026-12-01T07:32:51+00:00"
         },
         {
             "name": "inc2734/wp-seo",
-            "version": "5.2.6",
+            "version": "5.2.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-seo.git",
-                "reference": "7349342c25425cbc68aed88e5e493103c34df4a0"
+                "reference": "bc78f857137d2eb6829c0b9bd00a20af0a8ab403"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-seo/zipball/7349342c25425cbc68aed88e5e493103c34df4a0",
-                "reference": "7349342c25425cbc68aed88e5e493103c34df4a0",
+                "url": "https://api.github.com/repos/inc2734/wp-seo/zipball/bc78f857137d2eb6829c0b9bd00a20af0a8ab403",
+                "reference": "bc78f857137d2eb6829c0b9bd00a20af0a8ab403",
                 "shasum": ""
             },
             "require": {
@@ -862,22 +883,23 @@
             "description": "A library for SEO of WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-seo/issues",
-                "source": "https://github.com/inc2734/wp-seo/tree/5.2.6"
+                "source": "https://github.com/inc2734/wp-seo/tree/5.2.7"
             },
-            "time": "2026-11-20T05:38:55+00:00"
+            "time": "2026-12-03T02:21:35+00:00",
+            "published-time": "2026-12-03T02:29:08+00:00"
         },
         {
             "name": "inc2734/wp-share-buttons",
-            "version": "7.2.4",
+            "version": "7.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-share-buttons.git",
-                "reference": "b637bd209a3a123b0ef1c9cf8676504f4edbf85b"
+                "reference": "8e260ce6116f7ebf3b48e67cb5df1dd0c840e02d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-share-buttons/zipball/b637bd209a3a123b0ef1c9cf8676504f4edbf85b",
-                "reference": "b637bd209a3a123b0ef1c9cf8676504f4edbf85b",
+                "url": "https://api.github.com/repos/inc2734/wp-share-buttons/zipball/8e260ce6116f7ebf3b48e67cb5df1dd0c840e02d",
+                "reference": "8e260ce6116f7ebf3b48e67cb5df1dd0c840e02d",
                 "shasum": ""
             },
             "require": {
@@ -911,9 +933,10 @@
             "description": "A library for WordPress theme that adds social share buttons.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-share-buttons/issues",
-                "source": "https://github.com/inc2734/wp-share-buttons/tree/7.2.4"
+                "source": "https://github.com/inc2734/wp-share-buttons/tree/7.2.6"
             },
-            "time": "2026-10-25T16:21:31+00:00"
+            "time": "2026-12-04T07:52:02+00:00",
+            "published-time": "2026-12-04T07:57:25+00:00"
         },
         {
             "name": "inc2734/wp-view-controller",
@@ -960,7 +983,8 @@
                 "issues": "https://github.com/inc2734/wp-view-controller/issues",
                 "source": "https://github.com/inc2734/wp-view-controller/tree/12.4.9"
             },
-            "time": "2026-04-02T04:48:14+00:00"
+            "time": "2026-04-02T04:48:14+00:00",
+            "published-time": "2026-04-02T04:48:30+00:00"
         }
     ],
     "packages-dev": [
@@ -1058,7 +1082,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-05-06T08:26:05+00:00"
+            "time": "2026-05-06T08:26:05+00:00",
+            "published-time": "2026-05-06T12:56:03+00:00"
         },
         {
             "name": "doctrine/instantiator",
@@ -1128,7 +1153,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2022-12-30T00:23:10+00:00"
+            "time": "2022-12-30T00:23:10+00:00",
+            "published-time": "2022-12-30T14:13:42+00:00"
         },
         {
             "name": "myclabs/deep-copy",
@@ -1188,20 +1214,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-11T10:17:44+00:00"
+            "time": "2026-08-11T10:17:44+00:00",
+            "published-time": "2026-08-11T10:29:20+00:00"
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.9.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/9e33da9553fe7786f0962b35f4e4ecf01be89def",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
@@ -1243,9 +1270,10 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-09-13T18:51:52+00:00"
+            "time": "2026-11-28T17:47:43+00:00",
+            "published-time": "2026-11-28T17:48:41+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -1312,7 +1340,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-03-03T12:33:53+00:00"
+            "time": "2024-03-03T12:33:53+00:00",
+            "published-time": "2024-03-03T12:39:44+00:00"
         },
         {
             "name": "phar-io/version",
@@ -1363,7 +1392,8 @@
                 "issues": "https://github.com/phar-io/version/issues",
                 "source": "https://github.com/phar-io/version/tree/3.2.1"
             },
-            "time": "2022-02-21T01:04:05+00:00"
+            "time": "2022-02-21T01:04:05+00:00",
+            "published-time": "2022-02-21T01:04:30+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
@@ -1425,7 +1455,8 @@
                 "issues": "https://github.com/PHPCompatibility/PHPCompatibility/issues",
                 "source": "https://github.com/PHPCompatibility/PHPCompatibility"
             },
-            "time": "2019-12-27T09:44:58+00:00"
+            "time": "2019-12-27T09:44:58+00:00",
+            "published-time": "2019-12-27T10:11:56+00:00"
         },
         {
             "name": "phpcompatibility/phpcompatibility-paragonie",
@@ -1501,7 +1532,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2025-09-19T17:43:28+00:00"
+            "time": "2025-09-19T17:43:28+00:00",
+            "published-time": "2025-09-19T17:46:46+00:00"
         },
         {
             "name": "phpcompatibility/phpcompatibility-wp",
@@ -1576,7 +1608,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2025-10-18T00:05:59+00:00"
+            "time": "2025-10-18T00:05:59+00:00",
+            "published-time": "2025-10-18T00:08:18+00:00"
         },
         {
             "name": "phpcsstandards/phpcsextra",
@@ -1658,7 +1691,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-07-27T11:13:17+00:00"
+            "time": "2026-07-27T11:13:17+00:00",
+            "published-time": "2026-07-27T11:19:59+00:00"
         },
         {
             "name": "phpcsstandards/phpcsutils",
@@ -1751,7 +1785,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-07-27T10:28:41+00:00"
+            "time": "2026-07-27T10:28:41+00:00",
+            "published-time": "2026-07-27T10:36:31+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -1829,7 +1864,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-08-22T04:23:01+00:00"
+            "time": "2024-08-22T04:23:01+00:00",
+            "published-time": "2024-08-22T04:23:58+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -1889,7 +1925,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2021-12-02T12:48:52+00:00"
+            "time": "2021-12-02T12:48:52+00:00",
+            "published-time": "2021-12-02T12:54:16+00:00"
         },
         {
             "name": "phpunit/php-invoker",
@@ -1952,7 +1989,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-09-28T05:58:55+00:00"
+            "time": "2020-09-28T05:58:55+00:00",
+            "published-time": "2020-09-28T05:59:12+00:00"
         },
         {
             "name": "phpunit/php-text-template",
@@ -2011,7 +2049,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-10-26T05:33:50+00:00"
+            "time": "2020-10-26T05:33:50+00:00",
+            "published-time": "2020-10-26T05:34:19+00:00"
         },
         {
             "name": "phpunit/php-timer",
@@ -2070,7 +2109,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-10-26T13:16:10+00:00"
+            "time": "2020-10-26T13:16:10+00:00",
+            "published-time": "2020-10-26T13:16:41+00:00"
         },
         {
             "name": "phpunit/phpunit",
@@ -2165,7 +2205,8 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-11-13T11:05:34+00:00"
+            "time": "2026-11-13T11:05:34+00:00",
+            "published-time": "2026-11-13T11:06:33+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -2221,7 +2262,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-03-02T06:27:43+00:00"
+            "time": "2024-03-02T06:27:43+00:00",
+            "published-time": "2024-03-02T06:28:53+00:00"
         },
         {
             "name": "sebastian/code-unit",
@@ -2277,7 +2319,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-10-26T13:08:54+00:00"
+            "time": "2020-10-26T13:08:54+00:00",
+            "published-time": "2020-10-26T13:09:16+00:00"
         },
         {
             "name": "sebastian/code-unit-reverse-lookup",
@@ -2332,7 +2375,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-09-28T05:30:19+00:00"
+            "time": "2020-09-28T05:30:19+00:00",
+            "published-time": "2020-09-28T05:30:37+00:00"
         },
         {
             "name": "sebastian/comparator",
@@ -2418,7 +2462,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-01-24T09:22:56+00:00"
+            "time": "2026-01-24T09:22:56+00:00",
+            "published-time": "2026-01-24T09:23:33+00:00"
         },
         {
             "name": "sebastian/complexity",
@@ -2475,7 +2520,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-12-22T06:19:30+00:00"
+            "time": "2023-12-22T06:19:30+00:00",
+            "published-time": "2023-12-22T06:19:59+00:00"
         },
         {
             "name": "sebastian/diff",
@@ -2541,7 +2587,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-03-02T06:30:58+00:00"
+            "time": "2024-03-02T06:30:58+00:00",
+            "published-time": "2024-03-02T06:31:28+00:00"
         },
         {
             "name": "sebastian/environment",
@@ -2604,7 +2651,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-02-03T06:03:51+00:00"
+            "time": "2023-02-03T06:03:51+00:00",
+            "published-time": "2023-02-03T07:02:10+00:00"
         },
         {
             "name": "sebastian/exporter",
@@ -2693,7 +2741,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-11T04:55:59+00:00"
+            "time": "2026-08-11T04:55:59+00:00",
+            "published-time": "2026-08-11T04:56:24+00:00"
         },
         {
             "name": "sebastian/global-state",
@@ -2769,7 +2818,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-08-10T07:10:35+00:00"
+            "time": "2025-08-10T07:10:35+00:00",
+            "published-time": "2025-08-10T07:11:13+00:00"
         },
         {
             "name": "sebastian/lines-of-code",
@@ -2826,7 +2876,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-12-22T06:20:34+00:00"
+            "time": "2023-12-22T06:20:34+00:00",
+            "published-time": "2023-12-22T06:20:48+00:00"
         },
         {
             "name": "sebastian/object-enumerator",
@@ -2883,7 +2934,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-10-26T13:12:34+00:00"
+            "time": "2020-10-26T13:12:34+00:00",
+            "published-time": "2020-10-26T13:12:54+00:00"
         },
         {
             "name": "sebastian/object-reflector",
@@ -2938,7 +2990,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-10-26T13:14:26+00:00"
+            "time": "2020-10-26T13:14:26+00:00",
+            "published-time": "2020-10-26T13:14:45+00:00"
         },
         {
             "name": "sebastian/recursion-context",
@@ -3013,7 +3066,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-08-11T05:25:24+00:00"
+            "time": "2026-08-11T05:25:24+00:00",
+            "published-time": "2026-08-11T05:25:42+00:00"
         },
         {
             "name": "sebastian/resource-operations",
@@ -3067,7 +3121,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2024-03-14T16:00:52+00:00"
+            "time": "2024-03-14T16:00:52+00:00",
+            "published-time": "2024-03-14T16:01:11+00:00"
         },
         {
             "name": "sebastian/type",
@@ -3123,7 +3178,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2023-02-03T06:13:03+00:00"
+            "time": "2023-02-03T06:13:03+00:00",
+            "published-time": "2023-02-03T07:09:48+00:00"
         },
         {
             "name": "sebastian/version",
@@ -3176,7 +3232,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2020-09-28T06:39:44+00:00"
+            "time": "2020-09-28T06:39:44+00:00",
+            "published-time": "2020-09-28T06:40:08+00:00"
         },
         {
             "name": "squizlabs/php_codesniffer",
@@ -3255,7 +3312,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-08-06T00:17:32+00:00"
+            "time": "2026-08-06T00:17:32+00:00",
+            "published-time": "2026-08-06T01:05:02+00:00"
         },
         {
             "name": "theseer/tokenizer",
@@ -3305,7 +3363,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-11-17T20:03:58+00:00"
+            "time": "2025-11-17T20:03:58+00:00",
+            "published-time": "2025-11-17T20:04:52+00:00"
         },
         {
             "name": "wp-coding-standards/wpcs",
@@ -3371,7 +3430,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-07-27T11:53:23+00:00"
+            "time": "2026-07-27T11:53:23+00:00",
+            "published-time": "2026-07-27T11:55:52+00:00"
         },
         {
             "name": "yoast/phpunit-polyfills",
@@ -3434,7 +3494,8 @@
                 "security": "https://github.com/Yoast/PHPUnit-Polyfills/security/policy",
                 "source": "https://github.com/Yoast/PHPUnit-Polyfills"
             },
-            "time": "2025-08-10T05:13:49+00:00"
+            "time": "2025-08-10T05:13:49+00:00",
+            "published-time": "2025-08-10T05:22:44+00:00"
         }
     ],
     "aliases": [],
@@ -3446,5 +3507,5 @@
         "php": ">=7.4"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

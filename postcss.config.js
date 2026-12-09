@@ -5,12 +5,7 @@ module.exports = {
       cascade: false,
     }),
     require( 'cssnano' )( {
-      preset: [
-        'default',
-        {
-          calc: false,
-        },
-      ],
+      disable: [ 'calc' ],
     } ),
   ]
 }
