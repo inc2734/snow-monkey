@@ -1,7 +1,5 @@
 import '../../vendor/inc2734/wp-basis/src/assets/packages/sass-basis/src/js/basis';
 
-import forEachHtmlNodes from '@inc2734/for-each-html-nodes';
-
 import { scrollChecker } from './module/_scroll-checker';
 
 import { getHeader, getDropNavWrapper, getHtml, getStyle, getTargetOffsetTop, maybeLeftHeaderLayout } from './module/_helper';
@@ -99,41 +97,54 @@ document.addEventListener(
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const header = getHeader();
-	if ( header ) {
-		if ( maybeLeftHeaderLayout( header ) ) {
-			const setItemsVars = ( items ) => {
-				forEachHtmlNodes( items, ( item ) => {
-					const rect = item.getBoundingClientRect();
-					const headerRect = header.getBoundingClientRect();
-					item.style.setProperty( '--rect-top', `${ rect.top - headerRect.top }px` );
-					item.style.setProperty( '--rect-right', `${ rect.right }px` );
-					item.style.setProperty( '--rect-height', `${ rect.height }px` );
-					item.style.setProperty( '--rect-width', `${ rect.width }px` );
-				} );
-			};
-
-			const items = header.querySelectorAll( '.p-global-nav .c-navbar__item' );
-			setItemsVars( items );
-
-			window.addEventListener( 'resize', () => {
-				setItemsVars( items );
-			} );
-
-			header.querySelector( '.l-header__content' ).addEventListener( 'wheel', () => {
-				setItemsVars( items );
-				forEachHtmlNodes( items.children, ( child ) => {
-					if ( child.classList.contain( '.c-navbar__submenu' ) ) {
-						submenu.setAttribute( 'aria-hidden', 'true' );
-					}
-				} );
-			} );
-
-			const resizeObserver = new ResizeObserver( () => {
-				setTimeout( () => setItemsVars( items ), 100 );
-			} );
-			resizeObserver.observe( header );
-		}
+	if ( ! header || ! maybeLeftHeaderLayout( header ) ) {
+		return;
 	}
+
+	const items = Array.from( header.querySelectorAll( '.p-global-nav .c-navbar__item' ) );
+	if ( ! items.length ) {
+		return;
+	}
+
+	const setItemVar = ( item, name, value ) => {
+		const pixels = `${ value }px`;
+		if ( item.style.getPropertyValue( name ) !== pixels ) {
+			item.style.setProperty( name, pixels );
+		}
+	};
+
+	const setItemsVars = () => {
+		const headerTop = header.getBoundingClientRect().top;
+		const rects = items.map( ( item ) => item.getBoundingClientRect() );
+
+		items.forEach( ( item, index ) => {
+			const rect = rects[ index ];
+			setItemVar( item, '--rect-top', rect.top - headerTop );
+			setItemVar( item, '--rect-right', rect.right );
+			setItemVar( item, '--rect-height', rect.height );
+			setItemVar( item, '--rect-width', rect.width );
+		} );
+	};
+
+	let pending = false;
+	const scheduleUpdate = () => {
+		if ( pending ) {
+			return;
+		}
+
+		pending = true;
+		requestAnimationFrame( () => {
+			pending = false;
+			setItemsVars();
+		} );
+	};
+
+	setItemsVars();
+	window.addEventListener( 'resize', scheduleUpdate );
+	header.querySelector( '.l-header__content' ).addEventListener( 'scroll', scheduleUpdate );
+
+	const resizeObserver = new ResizeObserver( scheduleUpdate );
+	resizeObserver.observe( header );
 } );
 
 document.addEventListener( 'DOMContentLoaded', () => {
