@@ -2,9 +2,7 @@ import '@inc2734/dispatch-custom-resize-event';
 import { getStyle, setStyle, getScrollOffset } from './module/_helper';
 
 const apply = ( target ) => {
-	const isSticky = 'sticky' === getStyle( target, 'position' );
-	const targetMargin = parseInt( getStyle( target, 'margin-top' ) );
-	const offset = getScrollOffset( { forceDropNav: true } );
+	let offset;
 
 	const setTopMargin = () => {
 		const prev = target.previousElementSibling;
@@ -19,12 +17,20 @@ const apply = ( target ) => {
 		measurement <= offset && setStyle( target, 'top', `${ offset }px` );
 	};
 
-	if ( ! isSticky ) {
+	const init = () => {
+		if ( 'sticky' === getStyle( target, 'position' ) ) {
+			offset = getScrollOffset( { forceDropNav: true } );
+			window.addEventListener( 'scroll', setTopMargin, false );
+			setTopMargin();
+			return;
+		}
+
 		window.removeEventListener( 'scroll', setTopMargin, false );
 		setStyle( target, 'top', '' );
-	} else {
-		window.addEventListener( 'scroll', setTopMargin, false );
-	}
+	};
+
+	init();
+	window.addEventListener( 'resize:width', init, false );
 };
 
 document.addEventListener(
@@ -36,7 +42,6 @@ document.addEventListener(
 		}
 
 		apply( target );
-		window.addEventListener( 'resize:width', () => apply( target ), false );
 	},
 	false
 );
