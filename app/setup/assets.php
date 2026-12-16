@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 30.0.0
+ * @version 31.2.0
  */
 
 use Framework\Helper;
@@ -206,33 +206,37 @@ add_action(
  *
  * @return void
  */
-foreach ( array( 'wp_enqueue_scripts', 'admin_enqueue_scripts' ) as $action_hook ) {
+foreach ( array( 'wp_enqueue_scripts', 'admin_enqueue_scripts', 'enqueue_block_assets' ) as $action_hook ) {
 	add_action(
 		$action_hook,
 		function () {
-			if ( ! get_theme_mod( 'use-lightweight-fontawesome' ) ) {
-				wp_enqueue_script(
-					'fontawesome6',
-					get_theme_file_uri( '/assets/js/fontawesome-all.js' ),
-					array(),
-					filemtime( get_theme_file_path( '/assets/js/fontawesome-all.js' ) ),
-					array(
-						'strategy'  => 'defer',
-						'in_footer' => false,
-					)
-				);
-			} else {
-				wp_enqueue_script(
-					Helper::get_main_script_handle() . '-fontawesome',
-					get_theme_file_uri( '/assets/js/fontawesome.js' ),
-					array(),
-					filemtime( get_theme_file_path( '/assets/js/fontawesome.js' ) ),
-					array(
-						'strategy'  => 'defer',
-						'in_footer' => false,
-					)
-				);
+			$method = \Snow_Monkey\FontAwesome\loading_method();
+			if ( doing_action( 'enqueue_block_assets' ) && ( ! is_admin() || 'svg' !== $method ) ) {
+				return;
 			}
+			if ( 'svg' === $method ) {
+				$path = '/assets/css/fontawesome/fontawesome.css';
+				wp_enqueue_style(
+					Helper::get_main_script_handle() . '-fontawesome',
+					get_theme_file_uri( $path ),
+					array(),
+					filemtime( get_theme_file_path( $path ) )
+				);
+				return;
+			}
+
+			$lightweight = 'lightweight' === $method;
+			$path        = $lightweight ? '/assets/js/fontawesome.js' : '/assets/js/fontawesome-all.js';
+			wp_enqueue_script(
+				$lightweight ? Helper::get_main_script_handle() . '-fontawesome' : 'fontawesome6',
+				get_theme_file_uri( $path ),
+				array(),
+				filemtime( get_theme_file_path( $path ) ),
+				array(
+					'strategy'  => 'defer',
+					'in_footer' => false,
+				)
+			);
 		}
 	);
 }

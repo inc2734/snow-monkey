@@ -24,7 +24,7 @@
 		text-decoration: none;
 	}
 
-	svg {
+	#{ $icon-selector } {
 		display: inline-block;
 		height: 1em;
 		width: 0.875em;

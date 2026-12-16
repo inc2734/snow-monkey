@@ -1482,9 +1482,25 @@ msgstr "concat"
 msgid "include"
 msgstr "include"
 
-#: app/customizer/page-speed-optimization/controls/use-lightweight-fontawesome.php:15
-msgid "Use lightweight FontAwesome"
-msgstr "軽量な FontAwesome を使用する"
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:18
+msgid "Font Awesome loading method"
+msgstr "Font Awesome の読み込み方法"
+
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:19
+msgid "SVG + CSS supports the same icons as lightweight JavaScript. Choose standard JavaScript to use other icons in posts or customizations."
+msgstr "SVG + CSS で使えるアイコンは JavaScript（軽量版）と同じです。投稿本文や独自のカスタマイズで収録外のアイコンを使う場合は、JavaScript（通常版）を選択してください。"
+
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:22
+msgid "SVG + CSS (recommended)"
+msgstr "SVG + CSS（推奨）"
+
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:23
+msgid "JavaScript (lightweight)"
+msgstr "JavaScript（軽量版）"
+
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:24
+msgid "JavaScript (standard)"
+msgstr "JavaScript（通常版）"
 
 #: app/customizer/page-speed-optimization/section.php:18
 msgid "Page speed optimization"

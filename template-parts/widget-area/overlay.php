@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 17.0.0
+ * @version 31.2.0
  *
  * renamed: template-parts/overlay-widget-area.php
  */
@@ -26,8 +26,8 @@ if ( ! Helper::is_active_sidebar( 'overlay-widget-area' ) ) {
 		</div>
 	</div>
 
-	<a href="#_" class="p-overlay-widget-area__close-btn c-overlay-container__close-btn">
-		<i class="fa-solid fa-xmark" aria-label="<?php esc_html_e( 'Close', 'snow-monkey' ); ?>"></i>
+	<a href="#_" class="p-overlay-widget-area__close-btn c-overlay-container__close-btn" aria-label="<?php esc_attr_e( 'Close', 'snow-monkey' ); ?>">
+		<i class="fa-solid fa-xmark" aria-hidden="true"></i>
 	</a>
 	<a href="#_" class="p-overlay-widget-area__bg c-overlay-container__bg"></a>
 </div>

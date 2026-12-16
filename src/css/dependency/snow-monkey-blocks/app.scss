@@ -1,3 +1,4 @@
+@use '../../../../vendor/inc2734/wp-basis/src/assets/packages/sass-basis/src/css/core';
 @use 'btn/app' as *;
 @use 'child-pages/app' as *;
 @use 'items/app' as *;
@@ -7,6 +8,15 @@
 @use 'spider-slider/app' as *;
 @use 'section/app' as *;
 @use 'tabs/app' as *;
+
+.smb-alert__title > i:is(.fa-solid, .fas) {
+	flex: 0 0 auto;
+	position: relative;
+	top: -1px;
+	margin-right: var(--_margin-2);
+	color: var(--smb-alert--icon-color);
+	@include core.set-fluid-font-size-level(3);
+}
 
 // @todo WordPress 5.9 iframed content hack.
 // https://github.com/WordPress/gutenberg/blob/f2161e246b9fdd9a2a56e7552b0b28050f1a5302/packages/block-editor/src/components/iframe/index.js#L70-L74

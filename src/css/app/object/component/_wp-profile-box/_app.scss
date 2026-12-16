@@ -1,5 +1,6 @@
 @use '../../../../../../vendor/inc2734/wp-basis/src/assets/packages/sass-basis/src/css/core';
 @use '../../../core/mixin/btn' as *;
+@use '../../../core/variable' as *;
 
 .wp-profile-box {
 	background-color: var(--wp--preset--color--sm-lightest-gray);
@@ -76,7 +77,7 @@
 				text-decoration: underline;
 			}
 
-			svg {
+			#{ $icon-selector } {
 				margin-right: 3px;
 			}
 		}

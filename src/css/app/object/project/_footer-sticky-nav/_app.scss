@@ -1,4 +1,5 @@
 @use '../../../../../../vendor/inc2734/wp-basis/src/assets/packages/sass-basis/src/css/core';
+@use '../../../core/variable' as *;
 
 .p-footer-sticky-nav {
 	position: fixed;
@@ -28,7 +29,7 @@
 		padding: .5em 0;
 		text-decoration: none;
 
-		> svg {
+		> #{ $icon-selector } {
 			margin: 0 auto 2px;
 			display: block;
 		}

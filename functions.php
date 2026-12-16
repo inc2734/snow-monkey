@@ -58,6 +58,7 @@ require_once __DIR__ . '/app/constructor/customizer.php';
 require_once __DIR__ . '/app/constructor/design-skin.php';
 require_once __DIR__ . '/app/constructor/detect-page-end.php';
 require_once __DIR__ . '/app/constructor/detect-page-start.php';
+require_once __DIR__ . '/app/constructor/fontawesome.php';
 require_once __DIR__ . '/app/constructor/manager.php';
 require_once __DIR__ . '/app/constructor/oembed.php';
 require_once __DIR__ . '/app/constructor/related-posts.php';

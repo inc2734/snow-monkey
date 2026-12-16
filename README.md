@@ -33,10 +33,13 @@ themes/snow-monkey
 
 ## Third-party resources
 
-### Font Awesome (Web fonts)
+### Font Awesome
+* Icon License: CC BY 4.0
 * Font License: SIL OFL 1.1
 * Code License: MIT License
-* Source: https://fortawesome.github.io/Font-Awesome/
+* Source: https://fontawesome.com/license/free
+
+`npm run css:fontawesome` builds the SVG masks and stylesheet from the same icon list as the lightweight JavaScript bundle. Keep the SVG files beside the stylesheet. If a CDN serves the icons from another origin, configure its SVG responses to allow the site's origin via `Access-Control-Allow-Origin`.
 
 ### Basis (Sass/CSS framework)
 * License: MIT License

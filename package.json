@@ -80,6 +80,7 @@
 		"cleanup:zip": "rimraf snow-monkey.zip",
 		"cleanup:trial-zip-directory": "rimraf snow-monkey",
 		"cleanup:trial-zip": "rimraf trial && mkdir trial",
+		"css:fontawesome": "node bin/generate-fontawesome.mjs",
 		"css:app": "sass --no-source-map src/css/app:assets/css/app && postcss assets/css/app/*.css -r",
 		"css:block-editor": "sass --no-source-map src/css/block-editor:assets/css/block-editor && postcss assets/css/block-editor/*.css -r",
 		"css:classic-editor": "sass --no-source-map src/css/classic-editor:assets/css/classic-editor && postcss assets/css/classic-editor/*.css -r",
