@@ -158,16 +158,16 @@
         },
         {
             "name": "inc2734/wp-basis",
-            "version": "14.0.2",
+            "version": "14.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/inc2734/wp-basis.git",
-                "reference": "619ea7d1785b390b193f3234cc2fecbd4ff6a797"
+                "reference": "234da2e24a302a5e1695af3b32f6f7a75cc2e3df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/inc2734/wp-basis/zipball/619ea7d1785b390b193f3234cc2fecbd4ff6a797",
-                "reference": "619ea7d1785b390b193f3234cc2fecbd4ff6a797",
+                "url": "https://api.github.com/repos/inc2734/wp-basis/zipball/234da2e24a302a5e1695af3b32f6f7a75cc2e3df",
+                "reference": "234da2e24a302a5e1695af3b32f6f7a75cc2e3df",
                 "shasum": ""
             },
             "require": {
@@ -199,10 +199,10 @@
             "description": "This library customizes HTML to use sass-basis in WordPress.",
             "support": {
                 "issues": "https://github.com/inc2734/wp-basis/issues",
-                "source": "https://github.com/inc2734/wp-basis/tree/14.0.2"
+                "source": "https://github.com/inc2734/wp-basis/tree/14.0.3"
             },
-            "time": "2026-11-27T05:20:30+00:00",
-            "published-time": "2026-11-27T05:33:56+00:00"
+            "time": "2026-12-16T05:35:45+00:00",
+            "published-time": "2026-12-16T05:42:18+00:00"
         },
         {
             "name": "inc2734/wp-breadcrumbs",
