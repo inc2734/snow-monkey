@@ -8,6 +8,10 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		parent::set_up();
 		delete_option( 'snow_monkey_fontawesome_initialized' );
 		remove_theme_mods();
+		// Both SVG modes register different stylesheets under the same handle.
+		$handle = \Framework\Helper::get_main_script_handle() . '-fontawesome';
+		wp_dequeue_style( $handle );
+		wp_deregister_style( $handle );
 	}
 
 	public function test_upgrade_and_explicit_selection() {
@@ -17,29 +21,35 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		set_theme_mod( 'use-lightweight-fontawesome', true );
 		$this->assertSame( 'lightweight', FontAwesome\loading_method() );
 
-		foreach ( array( 'svg', 'svg-all', 'all', 'lightweight' ) as $method ) {
+		foreach ( array( 'svg-lightweight', 'svg', 'all', 'lightweight' ) as $method ) {
 			set_theme_mod( 'fontawesome-loading-method', $method );
 			$this->assertSame( $method, FontAwesome\loading_method() );
 		}
 	}
 
 	public function test_full_svg_assets_on_front_end() {
-		set_theme_mod( 'fontawesome-loading-method', 'svg-all' );
+		set_theme_mod( 'fontawesome-loading-method', 'svg' );
 		do_action( 'wp_enqueue_scripts' );
-		$this->assert_full_svg_assets();
+		$this->assert_svg_assets( 'fontawesome-all.css' );
+	}
+
+	public function test_lightweight_svg_assets_on_front_end() {
+		set_theme_mod( 'fontawesome-loading-method', 'svg-lightweight' );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assert_svg_assets( 'fontawesome.css' );
 	}
 
 	public function test_full_svg_assets_in_block_editor() {
 		set_current_screen( 'post' );
-		set_theme_mod( 'fontawesome-loading-method', 'svg-all' );
+		set_theme_mod( 'fontawesome-loading-method', 'svg' );
 		do_action( 'enqueue_block_assets' );
-		$this->assert_full_svg_assets();
+		$this->assert_svg_assets( 'fontawesome-all.css' );
 	}
 
-	private function assert_full_svg_assets() {
+	private function assert_svg_assets( $filename ) {
 		$handle = \Framework\Helper::get_main_script_handle() . '-fontawesome';
 		$this->assertTrue( wp_style_is( $handle ) );
-		$this->assertStringEndsWith( '/fontawesome-all.css', wp_styles()->registered[ $handle ]->src );
+		$this->assertStringEndsWith( '/' . $filename, wp_styles()->registered[ $handle ]->src );
 		$this->assertFalse( wp_script_is( $handle ) );
 		$this->assertFalse( wp_script_is( 'fontawesome6' ) );
 	}
@@ -62,6 +72,12 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		$this->assertSame( 'all', FontAwesome\loading_method() );
 	}
 
+	public function test_existing_lightweight_svg_selection_is_preserved() {
+		set_theme_mod( 'fontawesome-loading-method', 'svg-lightweight' );
+		FontAwesome\initialize( 'previous', array( get_template() => wp_get_theme() ), false );
+		$this->assertSame( 'svg-lightweight', FontAwesome\loading_method() );
+	}
+
 	public function test_customizer_choices_can_be_saved() {
 		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
@@ -70,7 +86,7 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		$manager = new WP_Customize_Manager();
 		$setting = $manager->add_setting( $id, $control->get_setting_args() );
 		$choices = array_keys( $control->get_arg( 'choices' ) );
-		$this->assertSame( array( 'svg', 'svg-all', 'lightweight', 'all' ), $choices );
+		$this->assertSame( array( 'svg-lightweight', 'svg', 'lightweight', 'all' ), $choices );
 
 		foreach ( $choices as $method ) {
 			$manager->set_post_value( $id, $method );

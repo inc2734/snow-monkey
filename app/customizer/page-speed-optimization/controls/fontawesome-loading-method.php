@@ -19,10 +19,10 @@ Framework::control(
 				'description' => __( 'Lightweight options include only the icons used by Snow Monkey. The other options include all Font Awesome Free icons. SVG + CSS displays icons without JavaScript.', 'snow-monkey' ),
 				'priority'    => 170,
 				'choices'     => array(
-					'svg'         => __( 'SVG + CSS (recommended/lightweight)', 'snow-monkey' ),
-					'svg-all'     => 'SVG + CSS',
-					'lightweight' => __( 'JavaScript (lightweight)', 'snow-monkey' ),
-					'all'         => __( 'JavaScript (standard)', 'snow-monkey' ),
+					'svg-lightweight' => __( 'SVG + CSS (recommended/lightweight)', 'snow-monkey' ),
+					'svg'             => __( 'SVG + CSS (standard)', 'snow-monkey' ),
+					'lightweight'     => __( 'JavaScript (lightweight)', 'snow-monkey' ),
+					'all'             => __( 'JavaScript (standard)', 'snow-monkey' ),
 				),
 			);
 		},

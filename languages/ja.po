@@ -1494,6 +1494,10 @@ msgstr "軽量版では Snow Monkey が使用するアイコンのみ、それ�
 msgid "SVG + CSS (recommended/lightweight)"
 msgstr "SVG + CSS（推奨/軽量版）"
 
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:23
+msgid "SVG + CSS (standard)"
+msgstr "SVG + CSS（通常版）"
+
 #: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:24
 msgid "JavaScript (lightweight)"
 msgstr "JavaScript（軽量版）"

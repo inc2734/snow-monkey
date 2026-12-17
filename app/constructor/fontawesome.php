@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.2.0
+ * @version 31.2.1
  */
 
 namespace Snow_Monkey\FontAwesome;

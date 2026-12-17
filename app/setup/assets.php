@@ -211,12 +211,12 @@ foreach ( array( 'wp_enqueue_scripts', 'admin_enqueue_scripts', 'enqueue_block_a
 		$action_hook,
 		function () {
 			$method = \Snow_Monkey\FontAwesome\loading_method();
-			$is_svg = in_array( $method, array( 'svg', 'svg-all' ), true );
+			$is_svg = in_array( $method, array( 'svg-lightweight', 'svg' ), true );
 			if ( doing_action( 'enqueue_block_assets' ) && ( ! is_admin() || ! $is_svg ) ) {
 				return;
 			}
 			if ( $is_svg ) {
-				$path = 'svg-all' === $method ? '/assets/css/fontawesome/fontawesome-all.css' : '/assets/css/fontawesome/fontawesome.css';
+				$path = 'svg' === $method ? '/assets/css/fontawesome/fontawesome-all.css' : '/assets/css/fontawesome/fontawesome.css';
 				wp_enqueue_style(
 					Helper::get_main_script_handle() . '-fontawesome',
 					get_theme_file_uri( $path ),
