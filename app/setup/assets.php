@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.2.0
+ * @version 31.2.1
  */
 
 use Framework\Helper;
@@ -211,11 +211,12 @@ foreach ( array( 'wp_enqueue_scripts', 'admin_enqueue_scripts', 'enqueue_block_a
 		$action_hook,
 		function () {
 			$method = \Snow_Monkey\FontAwesome\loading_method();
-			if ( doing_action( 'enqueue_block_assets' ) && ( ! is_admin() || 'svg' !== $method ) ) {
+			$is_svg = in_array( $method, array( 'svg', 'svg-all' ), true );
+			if ( doing_action( 'enqueue_block_assets' ) && ( ! is_admin() || ! $is_svg ) ) {
 				return;
 			}
-			if ( 'svg' === $method ) {
-				$path = '/assets/css/fontawesome/fontawesome.css';
+			if ( $is_svg ) {
+				$path = 'svg-all' === $method ? '/assets/css/fontawesome/fontawesome-all.css' : '/assets/css/fontawesome/fontawesome.css';
 				wp_enqueue_style(
 					Helper::get_main_script_handle() . '-fontawesome',
 					get_theme_file_uri( $path ),

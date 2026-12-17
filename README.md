@@ -39,7 +39,7 @@ themes/snow-monkey
 * Code License: MIT License
 * Source: https://fontawesome.com/license/free
 
-`npm run css:fontawesome` builds the SVG masks and stylesheet from the same icon list as the lightweight JavaScript bundle. Keep the SVG files beside the stylesheet. If a CDN serves the icons from another origin, configure its SVG responses to allow the site's origin via `Access-Control-Allow-Origin`.
+`npm run css:fontawesome` builds shared SVG masks and two stylesheets. `fontawesome.css` uses the same icons as the lightweight JavaScript bundle, and `fontawesome-all.css` includes all Font Awesome Free icons. Keep the SVG files beside the stylesheets. If a CDN serves the icons from another origin, configure its SVG responses to allow the site's origin via `Access-Control-Allow-Origin`.
 
 ### Basis (Sass/CSS framework)
 * License: MIT License

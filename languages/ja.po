@@ -1487,18 +1487,18 @@ msgid "Font Awesome loading method"
 msgstr "Font Awesome の読み込み方法"
 
 #: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:19
-msgid "SVG + CSS supports the same icons as lightweight JavaScript. Choose standard JavaScript to use other icons in posts or customizations."
-msgstr "SVG + CSS で使えるアイコンは JavaScript（軽量版）と同じです。投稿本文や独自のカスタマイズで収録外のアイコンを使う場合は、JavaScript（通常版）を選択してください。"
+msgid "Lightweight options include only the icons used by Snow Monkey. The other options include all Font Awesome Free icons. SVG + CSS displays icons without JavaScript."
+msgstr "軽量版では Snow Monkey が使用するアイコンのみ、それ以外では Font Awesome 無料版のすべてのアイコンを使用できます。SVG + CSS では JavaScript を使わずにアイコンを表示します。"
 
 #: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:22
-msgid "SVG + CSS (recommended)"
-msgstr "SVG + CSS（推奨）"
+msgid "SVG + CSS (recommended/lightweight)"
+msgstr "SVG + CSS（推奨/軽量版）"
 
-#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:23
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:24
 msgid "JavaScript (lightweight)"
 msgstr "JavaScript（軽量版）"
 
-#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:24
+#: app/customizer/page-speed-optimization/controls/fontawesome-loading-method.php:25
 msgid "JavaScript (standard)"
 msgstr "JavaScript（通常版）"
 

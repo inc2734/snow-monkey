@@ -17,10 +17,31 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		set_theme_mod( 'use-lightweight-fontawesome', true );
 		$this->assertSame( 'lightweight', FontAwesome\loading_method() );
 
-		foreach ( array( 'svg', 'all', 'lightweight' ) as $method ) {
+		foreach ( array( 'svg', 'svg-all', 'all', 'lightweight' ) as $method ) {
 			set_theme_mod( 'fontawesome-loading-method', $method );
 			$this->assertSame( $method, FontAwesome\loading_method() );
 		}
+	}
+
+	public function test_full_svg_assets_on_front_end() {
+		set_theme_mod( 'fontawesome-loading-method', 'svg-all' );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assert_full_svg_assets();
+	}
+
+	public function test_full_svg_assets_in_block_editor() {
+		set_current_screen( 'post' );
+		set_theme_mod( 'fontawesome-loading-method', 'svg-all' );
+		do_action( 'enqueue_block_assets' );
+		$this->assert_full_svg_assets();
+	}
+
+	private function assert_full_svg_assets() {
+		$handle = \Framework\Helper::get_main_script_handle() . '-fontawesome';
+		$this->assertTrue( wp_style_is( $handle ) );
+		$this->assertStringEndsWith( '/fontawesome-all.css', wp_styles()->registered[ $handle ]->src );
+		$this->assertFalse( wp_script_is( $handle ) );
+		$this->assertFalse( wp_script_is( 'fontawesome6' ) );
 	}
 
 	public function test_new_activation_and_reactivation() {
@@ -49,7 +70,7 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		$manager = new WP_Customize_Manager();
 		$setting = $manager->add_setting( $id, $control->get_setting_args() );
 		$choices = array_keys( $control->get_arg( 'choices' ) );
-		$this->assertSame( array( 'svg', 'lightweight', 'all' ), $choices );
+		$this->assertSame( array( 'svg', 'svg-all', 'lightweight', 'all' ), $choices );
 
 		foreach ( $choices as $method ) {
 			$manager->set_post_value( $id, $method );
