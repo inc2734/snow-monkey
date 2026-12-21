@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 15.7.0
+ * @version 31.2.2
  */
 
 use Framework\Helper;
@@ -11,7 +11,7 @@ use Framework\Helper;
 
 <?php do_action( 'snow_monkey_before_entry_content' ); ?>
 
-<div class="c-entry__content p-entry-content">
+<div class="c-entry__content p-entry-content is-layout-flow">
 	<?php do_action( 'snow_monkey_prepend_entry_content' ); ?>
 
 	<?php the_content(); ?>

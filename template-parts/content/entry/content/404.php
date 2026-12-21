@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 19.0.0-beta1
+ * @version 31.2.2
  *
  * renamed: template-parts/content/entry/content/content-404.php
  */
@@ -24,7 +24,7 @@ $args = wp_parse_args(
 
 <?php do_action( 'snow_monkey_before_entry_content' ); ?>
 
-<div class="c-entry__content p-entry-content">
+<div class="c-entry__content p-entry-content is-layout-flow">
 	<?php do_action( 'snow_monkey_prepend_entry_content' ); ?>
 
 	<?php if ( $args['_message'] ) : ?>

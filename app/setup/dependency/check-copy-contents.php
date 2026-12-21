@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.2.2
  */
 
 use Framework\Helper;
@@ -13,7 +13,7 @@ if ( ! class_exists( 'CheckCopyContents' ) ) {
 }
 
 /**
- * Add .p-entry-content to .theContentWrap-ccc
+ * Add entry content classes to .theContentWrap-ccc
  *
  * @param string $content
  * @param string $slug
@@ -25,7 +25,7 @@ add_filter(
 		if ( 'templates/view/content' === $slug || 'templates/view/front-page' === $slug ) {
 			$content = str_replace(
 				'class="theContentWrap-ccc"',
-				'class="theContentWrap-ccc c-entry__content p-entry-content"',
+				'class="theContentWrap-ccc c-entry__content p-entry-content is-layout-flow"',
 				$content
 			);
 		}

@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.2.2
  *
  * renamed: template-parts/archive/entry/content/content-no-match.php
  */
@@ -23,7 +23,7 @@ $args = wp_parse_args(
 
 <?php do_action( 'snow_monkey_before_archive_entry_content' ); ?>
 
-<div class="c-entry__content p-entry-content">
+<div class="c-entry__content p-entry-content is-layout-flow">
 	<?php do_action( 'snow_monkey_prepend_archive_entry_content' ); ?>
 
 	<?php if ( $args['_message'] ) : ?>

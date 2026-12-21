@@ -3,3 +3,8 @@
 :where(.is-layout-constrained, .is-layout-flow, .wp-block-freeform > div) {
 	@include entry-content();
 }
+
+// Match the core flow rule's specificity only around headings in entry content.
+.is-layout-flow:where(.p-entry-content, .wp-block-post-content.is-root-container) {
+	@include entry-content-heading-margin();
+}

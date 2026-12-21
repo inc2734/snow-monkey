@@ -32,6 +32,19 @@
 	}
 }
 
+@mixin entry-content-heading-margin() {
+	> :where(h1, h2, h3, h4, h5, h6) {
+		&:where(:not(:first-child)),
+		& + * {
+			margin-top: calc(var(--_margin1) * var(--_margin-top));
+		}
+
+		&:where(:not(:last-child)) {
+			margin-bottom: calc(var(--_margin1) * var(--_margin-bottom));
+		}
+	}
+}
+
 @mixin entry-content-theme() {
 	// @see app/setup/customizer-styles.php
 	> :where(h2:not([class*="is-style-"]), h2.is-style-default) {

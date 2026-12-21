@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.2.2
  */
 
 namespace Framework;
@@ -743,5 +743,27 @@ class Helper {
 		ob_start();
 		include $path;
 		return preg_replace( '/(\t|\r\n|\r|\n)/ms', '', ob_get_clean() );
+	}
+
+	/**
+	 * Add entry content classes to both new and previously saved Awesome Components.
+	 *
+	 * @param string $content Component markup.
+	 * @return string
+	 */
+	public static function add_wpac_content_classes( $content ) {
+		if ( false === strpos( $content, 'wpac-section__body' ) && false === strpos( $content, 'wpac-columns__col-inner' ) ) {
+			return $content;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		while ( $tags->next_tag() ) {
+			if ( $tags->has_class( 'wpac-section__body' ) || $tags->has_class( 'wpac-columns__col-inner' ) ) {
+				$tags->add_class( 'p-entry-content' );
+				$tags->add_class( 'is-layout-flow' );
+			}
+		}
+
+		return $tags->get_updated_html();
 	}
 }

@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 19.0.0-beta1
+ * @version 31.2.2
  */
 
 use Framework\Helper;
@@ -42,7 +42,7 @@ if ( $args['_display_archive_top_widget_area'] ) {
 		?>
 
 		<?php if ( $args['_display_description'] ) : ?>
-			<div class="p-term-description p-entry-content">
+			<div class="p-term-description p-entry-content is-layout-flow">
 				<?php echo wp_kses_post( term_description() ); ?>
 			</div>
 		<?php endif; ?>

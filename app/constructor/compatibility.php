@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.2.2
  */
 
 use Framework\Helper;
@@ -20,7 +20,7 @@ if ( ! function_exists( 'wp_body_open' ) ) {
 }
 
 /**
- * Add .p-entry-content to .c-entry__content
+ * Add entry content classes to .c-entry__content
  *
  * @param string $content
  * @param string $slug
@@ -30,7 +30,7 @@ add_filter(
 	'inc2734_wp_view_controller_template_part_render',
 	function ( $content, $slug ) {
 		if ( 'templates/view/content' === $slug ) {
-			$content = str_replace( 'class="c-entry__content"', 'class="c-entry__content p-entry-content"', $content );
+			$content = str_replace( 'class="c-entry__content"', 'class="c-entry__content p-entry-content is-layout-flow"', $content );
 		}
 		return $content;
 	},
@@ -48,8 +48,7 @@ add_filter(
 	'the_content',
 	function ( $content ) {
 		$content = str_replace( 'wpac-section ', 'c-section wpac-section ', $content );
-		$content = str_replace( 'wpac-section__body', 'wpac-section__body p-entry-content', $content );
-		$content = str_replace( 'wpac-columns__col-inner', 'wpac-columns__col-inner p-entry-content', $content );
+		$content = Helper::add_wpac_content_classes( $content );
 		$content = str_replace( 'wpac-section__container', 'c-container', $content );
 		$content = str_replace( 'wpac-btn', 'wpac-btn c-btn', $content );
 		return $content;

@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.2.2
  */
 
 use Inc2734\WP_Awesome_Components\Awesome_Components;
@@ -45,19 +45,23 @@ add_filter(
 	'inc2734_wp_awesome_components_register_components',
 	function ( $components ) {
 		foreach ( $components as $key => $component ) {
-			if ( 'btn' === $key || 'btn--full' === $key ) {
-				$component          = str_replace( 'wpac-btn', 'wpac-btn c-btn', $component );
-				$components[ $key ] = $component;
-			} elseif ( 0 === strpos( $key, 'columns-' ) ) {
-				$component          = str_replace( 'wpac-columns__col-inner', 'wpac-columns__col-inner p-entry-content', $component );
-				$components[ $key ] = $component;
-			} elseif ( 'section' === $key || 'section--inverse' === $key ) {
-				$component          = str_replace( 'wpac-section ', 'c-section wpac-section ', $component );
-				$component          = str_replace( 'wpac-section__body', 'wpac-section__body p-entry-content', $component );
-				$component          = str_replace( 'wpac-section__body', 'wpac-section__body p-entry-content', $component );
-				$component          = str_replace( 'wpac-section__container', 'c-container', $component );
-				$components[ $key ] = $component;
+			if ( ! isset( $component['html'] ) ) {
+				continue;
 			}
+
+			$html = $component['html'];
+
+			if ( 'btn' === $key || 'btn--full' === $key ) {
+				$html = str_replace( 'wpac-btn', 'wpac-btn c-btn', $html );
+			} elseif ( 0 === strpos( $key, 'columns-' ) ) {
+				$html = Helper::add_wpac_content_classes( $html );
+			} elseif ( 'section' === $key || 'section--inverse' === $key ) {
+				$html = str_replace( 'wpac-section ', 'c-section wpac-section ', $html );
+				$html = Helper::add_wpac_content_classes( $html );
+				$html = str_replace( 'wpac-section__container', 'c-container', $html );
+			}
+
+			$components[ $key ]['html'] = $html;
 		}
 		return $components;
 	},
