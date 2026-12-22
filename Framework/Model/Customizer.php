@@ -2,6 +2,7 @@
 /**
  * @package snow-monkey
  * @license GPL-2.0+
+ * @version 31.3.0
  */
 
 namespace Framework\Model;
