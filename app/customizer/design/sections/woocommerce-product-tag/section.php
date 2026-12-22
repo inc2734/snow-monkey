@@ -3,10 +3,11 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer;
 use Framework\Helper;
 
 if ( ! is_customize_preview() ) {
@@ -30,10 +31,14 @@ foreach ( $terms as $_term ) {
 				$_term->name
 			),
 			'priority'        => 140,
-			'active_callback' => function () use ( $_term ) {
+			'active_callback' => function ( $section = null ) use ( $_term ) {
 				if ( ! class_exists( '\woocommerce' ) ) {
 					return false;
 				}
+				if ( Customizer::is_listing_section( $section ) ) {
+					return true;
+				}
+
 				return is_product_tag( $_term->name );
 			},
 		)

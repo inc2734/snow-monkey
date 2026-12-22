@@ -3,10 +3,11 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer;
 
 if ( ! is_customize_preview() ) {
 	return;
@@ -17,7 +18,11 @@ Framework::section(
 	array(
 		'title'           => __( 'Archive pages settings', 'snow-monkey' ),
 		'priority'        => 140,
-		'active_callback' => function () {
+		'active_callback' => function ( $section = null ) {
+			if ( Customizer::is_listing_section( $section ) ) {
+				return true;
+			}
+
 			if ( class_exists( '\woocommerce' ) && is_woocommerce() ) {
 				return false;
 			}

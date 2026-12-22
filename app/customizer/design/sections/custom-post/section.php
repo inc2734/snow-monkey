@@ -3,10 +3,11 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer;
 use Framework\Helper;
 use Framework\Controller\Controller;
 
@@ -28,7 +29,11 @@ foreach ( $custom_post_types as $custom_post_type ) {
 				$custom_post_type_object->label
 			),
 			'priority'        => 140,
-			'active_callback' => function () use ( $custom_post_type ) {
+			'active_callback' => function ( $section = null ) use ( $custom_post_type ) {
+				if ( Customizer::is_listing_section( $section ) ) {
+					return true;
+				}
+
 				$view = Controller::get_view();
 				$view = explode( '/', $view['slug'] );
 				if ( ! $view ) {
