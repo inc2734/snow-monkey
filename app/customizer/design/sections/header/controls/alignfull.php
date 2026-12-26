@@ -3,33 +3,37 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer\Control_Visibility;
 
-Framework::control(
-	'checkbox',
+Framework::setting(
 	'header-alignfull',
 	array(
-		'default'          => false,
-		'ui_args_callback' => function () {
-			return array(
-				'label'           => __( 'Make header full width', 'snow-monkey' ),
-				'priority'        => 150,
-				'active_callback' => function () {
-					return 'left' !== get_theme_mod( 'header-layout' );
-				},
-			);
-		},
+		'default' => false,
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'checkbox',
+			'header-alignfull',
+			array(
+				'label'           => __( 'Make header full width', 'snow-monkey' ),
+				'priority'        => 150,
+				'active_callback' => new Control_Visibility(
+					static function () {
+						return 'left' !== get_theme_mod( 'header-layout' );
+					}
+				),
+			)
+		);
 
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'header' );
-$control = Framework::get_control( 'header-alignfull' );
-$control->join( $section )->join( $panel );
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'header' );
+		$control->join( $section )->join( $panel );
+	}
+);

@@ -3,18 +3,24 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'number',
+Framework::setting(
 	'base-line-height',
 	array(
-		'default'          => 1.8,
-		'ui_args_callback' => function () {
-			return array(
+		'default' => 1.8,
+	)
+);
+
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'number',
+			'base-line-height',
+			array(
 				'label'       => __( 'Base line height', 'snow-monkey' ),
 				'priority'    => 112,
 				'input_attrs' => array(
@@ -22,16 +28,11 @@ Framework::control(
 					'max'  => 3,
 					'step' => 0.1,
 				),
-			);
-		},
-	)
+			)
+		);
+
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'base-design' );
+		$control->join( $section )->join( $panel );
+	}
 );
-
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'base-design' );
-$control = Framework::get_control( 'base-line-height' );
-$control->join( $section )->join( $panel );

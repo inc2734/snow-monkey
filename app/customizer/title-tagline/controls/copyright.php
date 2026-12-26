@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
@@ -39,36 +39,37 @@ $powered_by = sprintf(
 
 $copyright = $theme_by . ' ' . $powered_by;
 
-Framework::control(
-	'text',
+Framework::setting(
 	'mwt-copyright',
 	array(
-		'transport'        => 'postMessage',
-		'default'          => $copyright,
-		'type'             => 'option',
-		'ui_args_callback' => function () {
-			return array(
-				'label'       => __( 'Copyright', 'snow-monkey' ),
-				'description' => __( 'HTML usable', 'snow-monkey' ),
-			);
-		},
+		'transport' => 'postMessage',
+		'default'   => $copyright,
+		'type'      => 'option',
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'text',
+			'mwt-copyright',
+			array(
+				'label'       => __( 'Copyright', 'snow-monkey' ),
+				'description' => __( 'HTML usable', 'snow-monkey' ),
+			)
+		);
 
-$section = Framework::get_section( 'title_tagline' );
-$control = Framework::get_control( 'mwt-copyright' );
-$control->join( $section );
-$control->partial(
-	array(
-		'selector'        => '.c-copyright',
-		'render_callback' => function () {
-			if ( Helper::get_copyright() ) {
-				Helper::get_template_part( 'template-parts/footer/copyright' );
-			}
-		},
-	)
+		$section = Framework::get_section( 'title_tagline' );
+		$control->join( $section );
+		$control->partial(
+			array(
+				'selector'        => '.c-copyright',
+				'render_callback' => function () {
+					if ( Helper::get_copyright() ) {
+						Helper::get_template_part( 'template-parts/footer/copyright' );
+					}
+				},
+			)
+		);
+	}
 );

@@ -3,37 +3,41 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  *
  * renamed: app/customizer/seo-sns/sections/share-buttons/controls/count-both.php
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer\Control_Visibility;
 
-Framework::control(
-	'checkbox',
+Framework::setting(
 	'mwt-share-buttons-count-both',
 	array(
-		'type'             => 'option',
-		'default'          => true,
-		'ui_args_callback' => function () {
-			return array(
-				'label'           => __( 'Count both http and https', 'snow-monkey' ),
-				'description'     => __( 'In the case of the http site, only http will be counted regardless of the setting.', 'snow-monkey' ),
-				'priority'        => 140,
-				'active_callback' => function () {
-					return 'official' !== get_option( 'mwt-share-buttons-type' );
-				},
-			);
-		},
+		'type'    => 'option',
+		'default' => true,
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'checkbox',
+			'mwt-share-buttons-count-both',
+			array(
+				'label'           => __( 'Count both http and https', 'snow-monkey' ),
+				'description'     => __( 'In the case of the http site, only http will be counted regardless of the setting.', 'snow-monkey' ),
+				'priority'        => 140,
+				'active_callback' => new Control_Visibility(
+					static function () {
+						return 'official' !== get_option( 'mwt-share-buttons-type' );
+					}
+				),
+			)
+		);
 
-$panel   = Framework::get_panel( 'sns' );
-$section = Framework::get_section( 'share-buttons' );
-$control = Framework::get_control( 'mwt-share-buttons-count-both' );
-$control->join( $section )->join( $panel );
+		$panel   = Framework::get_panel( 'sns' );
+		$section = Framework::get_section( 'share-buttons' );
+		$control->join( $section )->join( $panel );
+	}
+);

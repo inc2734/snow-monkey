@@ -10,37 +10,37 @@ use Inc2734\WP_Customizer_Framework\Framework;
 use Framework\Model\Customizer;
 use Framework\Helper;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$terms = Helper::get_terms(
+			array(
+				'taxonomy'   => 'product_tag',
+				'hide_empty' => false,
+			)
+		);
 
-$terms = Helper::get_terms(
-	array(
-		'taxonomy'   => 'product_tag',
-		'hide_empty' => false,
-	)
+		foreach ( $terms as $_term ) {
+			Framework::section(
+				'design-' . $_term->taxonomy . '-' . $_term->term_id,
+				array(
+					'title'           => sprintf(
+						/* translators: 1: Tag name */
+						__( '[ %1$s ] WooCommerce products tag settings', 'snow-monkey' ),
+						$_term->name
+					),
+					'priority'        => 140,
+					'active_callback' => function ( $section = null ) use ( $_term ) {
+						if ( ! class_exists( '\woocommerce' ) ) {
+							return false;
+						}
+						if ( Customizer::is_listing_section( $section ) ) {
+							return true;
+						}
+
+						return is_product_tag( $_term->name );
+					},
+				)
+			);
+		}
+	}
 );
-
-foreach ( $terms as $_term ) {
-	Framework::section(
-		'design-' . $_term->taxonomy . '-' . $_term->term_id,
-		array(
-			'title'           => sprintf(
-				/* translators: 1: Tag name */
-				__( '[ %1$s ] WooCommerce products tag settings', 'snow-monkey' ),
-				$_term->name
-			),
-			'priority'        => 140,
-			'active_callback' => function ( $section = null ) use ( $_term ) {
-				if ( ! class_exists( '\woocommerce' ) ) {
-					return false;
-				}
-				if ( Customizer::is_listing_section( $section ) ) {
-					return true;
-				}
-
-				return is_product_tag( $_term->name );
-			},
-		)
-	);
-}

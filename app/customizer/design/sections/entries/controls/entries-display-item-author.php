@@ -3,12 +3,13 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  *
  * renamed: app/customizer/design/sections/base-design/controls/entries-display-item-author.php
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer\Control_Visibility;
 
 $entries_layout = get_theme_mod( 'post-entries-layout' );
 $default        = ! in_array(
@@ -17,8 +18,7 @@ $default        = ! in_array(
 	true
 );
 
-Framework::control(
-	'checkbox',
+Framework::setting(
 	'post-entries-display-item-author',
 	array(
 		'default'           => $default,
@@ -31,29 +31,33 @@ Framework::control(
 
 			return $is_display_item_author && $value ? $value : '';
 		},
-		'ui_args_callback'  => function () {
-			return array(
-				'label'           => __( 'Display the author for each item in the entries', 'snow-monkey' ),
-				'priority'        => 120,
-				'active_callback' => function () {
-					$is_display_item_author = ! in_array(
-						get_theme_mod( 'post-entries-layout' ),
-						array( 'text' ),
-						true
-					);
-
-					return $is_display_item_author;
-				},
-			);
-		},
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'checkbox',
+			'post-entries-display-item-author',
+			array(
+				'label'           => __( 'Display the author for each item in the entries', 'snow-monkey' ),
+				'priority'        => 120,
+				'active_callback' => new Control_Visibility(
+					static function () {
+						$is_display_item_author = ! in_array(
+							get_theme_mod( 'post-entries-layout' ),
+							array( 'text' ),
+							true
+						);
 
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'entries' );
-$control = Framework::get_control( 'post-entries-display-item-author' );
-$control->join( $section )->join( $panel );
+						return $is_display_item_author;
+					}
+				),
+			)
+		);
+
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'entries' );
+		$control->join( $section )->join( $panel );
+	}
+);

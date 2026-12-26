@@ -3,29 +3,28 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 20.1.0
+ * @version 31.3.0
  *
  * renamed: app/customizer/seo-sns/sections/google-analytics/controls/tracking-id.php
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'text',
+			'mwt-google-analytics-tracking-id',
+			array(
+				'label'       => __( 'Tracking ID', 'snow-monkey' ),
+				'description' => __( 'e.g. UA-1111111-11 or G-XXXXXXXX', 'snow-monkey' ),
+				'type'        => 'option',
+				'priority'    => 100,
+			)
+		);
 
-Framework::control(
-	'text',
-	'mwt-google-analytics-tracking-id',
-	array(
-		'label'       => __( 'Tracking ID', 'snow-monkey' ),
-		'description' => __( 'e.g. UA-1111111-11 or G-XXXXXXXX', 'snow-monkey' ),
-		'type'        => 'option',
-		'priority'    => 100,
-	)
+		$panel   = Framework::get_panel( 'seo' );
+		$section = Framework::get_section( 'google-analytics' );
+		$control->join( $section )->join( $panel );
+	}
 );
-
-$panel   = Framework::get_panel( 'seo' );
-$section = Framework::get_section( 'google-analytics' );
-$control = Framework::get_control( 'mwt-google-analytics-tracking-id' );
-$control->join( $section )->join( $panel );

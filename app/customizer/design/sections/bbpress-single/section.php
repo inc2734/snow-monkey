@@ -10,24 +10,24 @@ use Framework\Helper;
 use Inc2734\WP_Customizer_Framework\Framework;
 use Framework\Model\Customizer;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		Framework::section(
+			'design-bbpress-single',
+			array(
+				'title'           => __( 'bbPress single page settings', 'snow-monkey' ),
+				'priority'        => 140,
+				'active_callback' => function ( $section = null ) {
+					if ( ! class_exists( '\bbPress' ) ) {
+						return false;
+					}
+					if ( Customizer::is_listing_section( $section ) ) {
+						return true;
+					}
 
-Framework::section(
-	'design-bbpress-single',
-	array(
-		'title'           => __( 'bbPress single page settings', 'snow-monkey' ),
-		'priority'        => 140,
-		'active_callback' => function ( $section = null ) {
-			if ( ! class_exists( '\bbPress' ) ) {
-				return false;
-			}
-			if ( Customizer::is_listing_section( $section ) ) {
-				return true;
-			}
-
-			return Helper::is_bbpress_single();
-		},
-	)
+					return Helper::is_bbpress_single();
+				},
+			)
+		);
+	}
 );

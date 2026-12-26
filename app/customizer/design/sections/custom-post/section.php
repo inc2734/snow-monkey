@@ -11,39 +11,39 @@ use Framework\Model\Customizer;
 use Framework\Helper;
 use Framework\Controller\Controller;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$custom_post_types = Helper::get_custom_post_types();
 
-$custom_post_types = Helper::get_custom_post_types();
+		foreach ( $custom_post_types as $custom_post_type ) {
+			$custom_post_type_object = get_post_type_object( $custom_post_type );
 
-foreach ( $custom_post_types as $custom_post_type ) {
-	$custom_post_type_object = get_post_type_object( $custom_post_type );
+			Framework::section(
+				'design-' . $custom_post_type,
+				array(
+					'title'           => sprintf(
+						/* translators: 1: Custom post type label */
+						__( '%1$s pages settings', 'snow-monkey' ),
+						$custom_post_type_object->label
+					),
+					'priority'        => 140,
+					'active_callback' => function ( $section = null ) use ( $custom_post_type ) {
+						if ( Customizer::is_listing_section( $section ) ) {
+							return true;
+						}
 
-	Framework::section(
-		'design-' . $custom_post_type,
-		array(
-			'title'           => sprintf(
-				/* translators: 1: Custom post type label */
-				__( '%1$s pages settings', 'snow-monkey' ),
-				$custom_post_type_object->label
-			),
-			'priority'        => 140,
-			'active_callback' => function ( $section = null ) use ( $custom_post_type ) {
-				if ( Customizer::is_listing_section( $section ) ) {
-					return true;
-				}
+						$view = Controller::get_view();
+						$view = explode( '/', $view['slug'] );
+						if ( ! $view ) {
+							return false;
+						}
 
-				$view = Controller::get_view();
-				$view = explode( '/', $view['slug'] );
-				if ( ! $view ) {
-					return false;
-				}
-
-				$view = $view[ count( $view ) - 1 ];
-				return in_array( $view, array( 'content', 'full' ), true )
-						&& is_singular( $custom_post_type );
-			},
-		)
-	);
-}
+						$view = $view[ count( $view ) - 1 ];
+						return in_array( $view, array( 'content', 'full' ), true )
+								&& is_singular( $custom_post_type );
+					},
+				)
+			);
+		}
+	}
+);

@@ -3,18 +3,24 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'number',
+Framework::setting(
 	'base-letter-spacing',
 	array(
-		'default'          => 0.05,
-		'ui_args_callback' => function () {
-			return array(
+		'default' => 0.05,
+	)
+);
+
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'number',
+			'base-letter-spacing',
+			array(
 				'label'       => __( 'Base letter spacing (rem)', 'snow-monkey' ),
 				'priority'    => 114,
 				'input_attrs' => array(
@@ -22,16 +28,11 @@ Framework::control(
 					'max'  => 1,
 					'step' => 0.01,
 				),
-			);
-		},
-	)
+			)
+		);
+
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'base-design' );
+		$control->join( $section )->join( $panel );
+	}
 );
-
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'base-design' );
-$control = Framework::get_control( 'base-letter-spacing' );
-$control->join( $section )->join( $panel );

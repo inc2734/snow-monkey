@@ -3,21 +3,27 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  *
  * renamed: app/customizer/seo-sns/sections/share-buttons/controls/buttons.php
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'multiple-checkbox',
+Framework::setting(
 	'mwt-share-buttons-buttons',
 	array(
-		'type'             => 'option',
-		'default'          => '',
-		'ui_args_callback' => function () {
-			return array(
+		'type'    => 'option',
+		'default' => '',
+	)
+);
+
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'multiple-checkbox',
+			'mwt-share-buttons-buttons',
+			array(
 				'label'    => __( 'Display buttons', 'snow-monkey' ),
 				'priority' => 100,
 				'choices'  => array(
@@ -32,16 +38,11 @@ Framework::control(
 					'feed'      => __( 'Feed', 'snow-monkey' ),
 					'copy'      => __( 'Copy', 'snow-monkey' ),
 				),
-			);
-		},
-	)
+			)
+		);
+
+		$panel   = Framework::get_panel( 'sns' );
+		$section = Framework::get_section( 'share-buttons' );
+		$control->join( $section )->join( $panel );
+	}
 );
-
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel   = Framework::get_panel( 'sns' );
-$section = Framework::get_section( 'share-buttons' );
-$control = Framework::get_control( 'mwt-share-buttons-buttons' );
-$control->join( $section )->join( $panel );

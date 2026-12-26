@@ -3,20 +3,26 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  *
  * renamed: app/customizer/layout/sections/base-layout/controls/breadcrumbs-position.php
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'select',
+Framework::setting(
 	'breadcrumbs-position',
 	array(
-		'default'          => 'default',
-		'ui_args_callback' => function () {
-			return array(
+		'default' => 'default',
+	)
+);
+
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'select',
+			'breadcrumbs-position',
+			array(
 				'label'    => __( 'Breadcrumbs display position', 'snow-monkey' ),
 				'priority' => 170,
 				'choices'  => array(
@@ -26,21 +32,16 @@ Framework::control(
 					'bottom-content-width' => __( 'Bottom of contents ( Fit to content width )', 'snow-monkey' ),
 					'none'                 => __( 'None', 'snow-monkey' ),
 				),
-			);
-		},
-	)
-);
+			)
+		);
 
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'base-design' );
-$control = Framework::get_control( 'breadcrumbs-position' );
-$control->join( $section )->join( $panel );
-$control->partial(
-	array(
-		'selector' => '.c-breadcrumbs',
-	)
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'base-design' );
+		$control->join( $section )->join( $panel );
+		$control->partial(
+			array(
+				'selector' => '.c-breadcrumbs',
+			)
+		);
+	}
 );

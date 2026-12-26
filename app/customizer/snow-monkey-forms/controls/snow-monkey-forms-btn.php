@@ -3,29 +3,30 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'checkbox',
+Framework::setting(
 	'snow-monkey-forms-btn',
 	array(
-		'default'          => false,
-		'ui_args_callback' => function () {
-			return array(
-				'label'    => __( 'Use accent colors for buttons.', 'snow-monkey' ),
-				'priority' => 100,
-			);
-		},
+		'default' => false,
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'checkbox',
+			'snow-monkey-forms-btn',
+			array(
+				'label'    => __( 'Use accent colors for buttons.', 'snow-monkey' ),
+				'priority' => 100,
+			)
+		);
 
-$section = Framework::get_section( 'snow-monkey-forms' );
-$control = Framework::get_control( 'snow-monkey-forms-btn' );
-$control->join( $section );
+		$section = Framework::get_section( 'snow-monkey-forms' );
+		$control->join( $section );
+	}
+);

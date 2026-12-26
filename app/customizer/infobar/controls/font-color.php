@@ -3,29 +3,30 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'color',
+Framework::setting(
 	'infobar-font-color',
 	array(
-		'default'          => '#fff',
-		'ui_args_callback' => function () {
-			return array(
-				'label'    => __( 'Text color', 'snow-monkey' ),
-				'priority' => 120,
-			);
-		},
+		'default' => '#fff',
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'color',
+			'infobar-font-color',
+			array(
+				'label'    => __( 'Text color', 'snow-monkey' ),
+				'priority' => 120,
+			)
+		);
 
-$section = Framework::get_section( 'infobar' );
-$control = Framework::get_control( 'infobar-font-color' );
-$control->join( $section );
+		$section = Framework::get_section( 'infobar' );
+		$control->join( $section );
+	}
+);

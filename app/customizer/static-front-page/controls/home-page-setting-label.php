@@ -3,28 +3,30 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 25.4.6
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer\Control_Visibility;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'content',
+			'home-page-setting-label',
+			array(
+				'label'           => __( 'Front page setting', 'snow-monkey' ),
+				'priority'        => 100,
+				'active_callback' => new Control_Visibility(
+					static function () {
+						$page_on_front = get_option( 'page_on_front' );
+						return 'page' === get_option( 'show_on_front' ) && ! empty( $page_on_front );
+					}
+				),
+			)
+		);
 
-Framework::control(
-	'content',
-	'home-page-setting-label',
-	array(
-		'label'           => __( 'Front page setting', 'snow-monkey' ),
-		'priority'        => 100,
-		'active_callback' => function () {
-			$page_on_front = get_option( 'page_on_front' );
-			return 'page' === get_option( 'show_on_front' ) && ! empty( $page_on_front );
-		},
-	)
+		$section = Framework::get_section( 'static_front_page' );
+		$control->join( $section );
+	}
 );
-
-$section = Framework::get_section( 'static_front_page' );
-$control = Framework::get_control( 'home-page-setting-label' );
-$control->join( $section );

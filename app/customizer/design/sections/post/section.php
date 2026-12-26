@@ -9,21 +9,21 @@
 use Inc2734\WP_Customizer_Framework\Framework;
 use Framework\Model\Customizer;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		Framework::section(
+			'design-post',
+			array(
+				'title'           => __( 'Posts settings', 'snow-monkey' ),
+				'priority'        => 140,
+				'active_callback' => function ( $section = null ) {
+					if ( Customizer::is_listing_section( $section ) ) {
+						return true;
+					}
 
-Framework::section(
-	'design-post',
-	array(
-		'title'           => __( 'Posts settings', 'snow-monkey' ),
-		'priority'        => 140,
-		'active_callback' => function ( $section = null ) {
-			if ( Customizer::is_listing_section( $section ) ) {
-				return true;
-			}
-
-			return is_singular( 'post' );
-		},
-	)
+					return is_singular( 'post' );
+				},
+			)
+		);
+	}
 );

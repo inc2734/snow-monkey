@@ -16,6 +16,6 @@ new Bootstrap(
 	)
 );
 
-if ( is_admin() && 'customize.php' === $GLOBALS['pagenow'] && is_customize_preview() ) {
-	add_action( 'snow_monkey_pre_load_customizer', array( Customizer::class, 'track_definitions' ), PHP_INT_MIN );
-}
+add_action( 'snow_monkey_pre_load_customizer', array( Customizer::class, 'track_definitions' ), PHP_INT_MIN );
+add_action( 'snow_monkey_post_load_customizer', array( Customizer::class, 'finish_definitions' ), PHP_INT_MAX );
+add_action( 'inc2734_wp_customizer_framework_ui_loaded', array( Customizer::class, 'ui_loaded' ) );

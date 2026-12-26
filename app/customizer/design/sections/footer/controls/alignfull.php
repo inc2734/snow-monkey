@@ -3,30 +3,31 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'checkbox',
+Framework::setting(
 	'footer-alignfull',
 	array(
-		'default'          => false,
-		'ui_args_callback' => function () {
-			return array(
-				'label'    => __( 'Make footer full width', 'snow-monkey' ),
-				'priority' => 150,
-			);
-		},
+		'default' => false,
 	)
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'checkbox',
+			'footer-alignfull',
+			array(
+				'label'    => __( 'Make footer full width', 'snow-monkey' ),
+				'priority' => 150,
+			)
+		);
 
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'footer' );
-$control = Framework::get_control( 'footer-alignfull' );
-$control->join( $section )->join( $panel );
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'footer' );
+		$control->join( $section )->join( $panel );
+	}
+);

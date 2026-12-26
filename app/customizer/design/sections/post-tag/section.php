@@ -10,34 +10,34 @@ use Inc2734\WP_Customizer_Framework\Framework;
 use Framework\Model\Customizer;
 use Framework\Helper;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$terms = Helper::get_terms(
+			array(
+				'taxonomy'   => 'post_tag',
+				'hide_empty' => false,
+			)
+		);
 
-$terms = Helper::get_terms(
-	array(
-		'taxonomy'   => 'post_tag',
-		'hide_empty' => false,
-	)
+		foreach ( $terms as $_term ) {
+			Framework::section(
+				'design-' . $_term->taxonomy . '-' . $_term->term_id,
+				array(
+					'title'           => sprintf(
+						/* translators: 1: Tag name */
+						__( '[ %1$s ] tag pages settings', 'snow-monkey' ),
+						$_term->name
+					),
+					'priority'        => 140,
+					'active_callback' => function ( $section = null ) use ( $_term ) {
+						if ( Customizer::is_listing_section( $section ) ) {
+							return true;
+						}
+
+						return is_tag( $_term->term_id );
+					},
+				)
+			);
+		}
+	}
 );
-
-foreach ( $terms as $_term ) {
-	Framework::section(
-		'design-' . $_term->taxonomy . '-' . $_term->term_id,
-		array(
-			'title'           => sprintf(
-				/* translators: 1: Tag name */
-				__( '[ %1$s ] tag pages settings', 'snow-monkey' ),
-				$_term->name
-			),
-			'priority'        => 140,
-			'active_callback' => function ( $section = null ) use ( $_term ) {
-				if ( Customizer::is_listing_section( $section ) ) {
-					return true;
-				}
-
-				return is_tag( $_term->term_id );
-			},
-		)
-	);
-}

@@ -3,24 +3,23 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 20.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'text',
+			'infobar-url',
+			array(
+				'label'    => __( 'Infobar link URL', 'snow-monkey' ),
+				'priority' => 110,
+			)
+		);
 
-Framework::control(
-	'text',
-	'infobar-url',
-	array(
-		'label'    => __( 'Infobar link URL', 'snow-monkey' ),
-		'priority' => 110,
-	)
+		$section = Framework::get_section( 'infobar' );
+		$control->join( $section );
+	}
 );
-
-$section = Framework::get_section( 'infobar' );
-$control = Framework::get_control( 'infobar-url' );
-$control->join( $section );

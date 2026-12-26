@@ -3,29 +3,37 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
 
-Framework::control(
-	'color',
-	'infobar-background-color',
-	array(
-		'default'          => get_theme_mod( 'accent-color' ),
-		'ui_args_callback' => function () {
-			return array(
-				'label'    => __( 'Background color', 'snow-monkey' ),
-				'priority' => 130,
-			);
-		},
-	)
+// Resolve the accent color only after its default has been registered.
+add_action(
+	'snow_monkey_post_load_customizer',
+	static function () {
+		Framework::setting(
+			'infobar-background-color',
+			array(
+				'default' => (string) get_theme_mod( 'accent-color' ),
+			)
+		);
+	},
+	PHP_INT_MIN
 );
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'color',
+			'infobar-background-color',
+			array(
+				'label'    => __( 'Background color', 'snow-monkey' ),
+				'priority' => 130,
+			)
+		);
 
-$section = Framework::get_section( 'infobar' );
-$control = Framework::get_control( 'infobar-background-color' );
-$control->join( $section );
+		$section = Framework::get_section( 'infobar' );
+		$control->join( $section );
+	}
+);

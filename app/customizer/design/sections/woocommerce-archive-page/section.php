@@ -11,24 +11,24 @@
 use Inc2734\WP_Customizer_Framework\Framework;
 use Framework\Model\Customizer;
 
-if ( ! is_customize_preview() ) {
-	return;
-}
+Framework::register_ui(
+	static function () {
+		Framework::section(
+			'design-woocommerce-archive-page',
+			array(
+				'title'           => __( 'WooCommerce products page settings', 'snow-monkey' ),
+				'priority'        => 140,
+				'active_callback' => function ( $section = null ) {
+					if ( ! class_exists( '\woocommerce' ) ) {
+						return false;
+					}
+					if ( Customizer::is_listing_section( $section ) ) {
+						return true;
+					}
 
-Framework::section(
-	'design-woocommerce-archive-page',
-	array(
-		'title'           => __( 'WooCommerce products page settings', 'snow-monkey' ),
-		'priority'        => 140,
-		'active_callback' => function ( $section = null ) {
-			if ( ! class_exists( '\woocommerce' ) ) {
-				return false;
-			}
-			if ( Customizer::is_listing_section( $section ) ) {
-				return true;
-			}
-
-			return is_shop() || is_product_category() || is_product_tag();
-		},
-	)
+					return is_shop() || is_product_category() || is_product_tag();
+				},
+			)
+		);
+	}
 );

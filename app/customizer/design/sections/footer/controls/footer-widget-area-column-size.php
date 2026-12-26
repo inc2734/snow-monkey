@@ -3,19 +3,26 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer\Control_Visibility;
 use Framework\Helper;
 
-Framework::control(
-	'select',
+Framework::setting(
 	'footer-widget-area-column-size',
 	array(
-		'default'          => '1-4',
-		'ui_args_callback' => function () {
-			return array(
+		'default' => '1-4',
+	)
+);
+
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'select',
+			'footer-widget-area-column-size',
+			array(
 				'label'           => __( 'Number of columns in the footer widget area on PC', 'snow-monkey' ),
 				'priority'        => 110,
 				'choices'         => array(
@@ -24,19 +31,16 @@ Framework::control(
 					'1-3' => __( '3 columns', 'snow-monkey' ),
 					'1-4' => __( '4 columns', 'snow-monkey' ),
 				),
-				'active_callback' => function () {
-					return Helper::is_active_sidebar( 'footer-widget-area' );
-				},
-			);
-		},
-	)
+				'active_callback' => new Control_Visibility(
+					static function () {
+						return Helper::is_active_sidebar( 'footer-widget-area' );
+					}
+				),
+			)
+		);
+
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'footer' );
+		$control->join( $section )->join( $panel );
+	}
 );
-
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'footer' );
-$control = Framework::get_control( 'footer-widget-area-column-size' );
-$control->join( $section )->join( $panel );

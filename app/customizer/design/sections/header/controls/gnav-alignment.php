@@ -3,19 +3,26 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
+use Framework\Model\Customizer\Control_Visibility;
 use Framework\Helper;
 
-Framework::control(
-	'select',
+Framework::setting(
 	'gnav-alignment',
 	array(
-		'default'          => 'right',
-		'ui_args_callback' => function () {
-			return array(
+		'default' => 'right',
+	)
+);
+
+Framework::register_ui(
+	static function () {
+		$control = Framework::control(
+			'select',
+			'gnav-alignment',
+			array(
 				'label'           => __( 'Global navigation alignment', 'snow-monkey' ),
 				'priority'        => 101,
 				'choices'         => array(
@@ -23,19 +30,16 @@ Framework::control(
 					'center' => __( 'Center', 'snow-monkey' ),
 					'left'   => __( 'Left', 'snow-monkey' ),
 				),
-				'active_callback' => function () {
-					return '1row' === get_theme_mod( 'header-layout' );
-				},
-			);
-		},
-	)
+				'active_callback' => new Control_Visibility(
+					static function () {
+						return '1row' === get_theme_mod( 'header-layout' );
+					}
+				),
+			)
+		);
+
+		$panel   = Framework::get_panel( 'design' );
+		$section = Framework::get_section( 'header' );
+		$control->join( $section )->join( $panel );
+	}
 );
-
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel   = Framework::get_panel( 'design' );
-$section = Framework::get_section( 'header' );
-$control = Framework::get_control( 'gnav-alignment' );
-$control->join( $section )->join( $panel );

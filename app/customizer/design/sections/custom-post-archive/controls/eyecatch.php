@@ -3,7 +3,7 @@
  * @package snow-monkey
  * @author inc2734
  * @license GPL-2.0+
- * @version 31.1.0
+ * @version 31.3.0
  */
 
 use Inc2734\WP_Customizer_Framework\Framework;
@@ -12,15 +12,24 @@ use Framework\Helper;
 $custom_post_types = Helper::get_custom_post_types();
 
 foreach ( $custom_post_types as $custom_post_type ) {
-	$custom_post_type_object = get_post_type_object( $custom_post_type );
-
-	Framework::control(
-		'select',
+	Framework::setting(
 		'archive-' . $custom_post_type . '-eyecatch',
 		array(
-			'default'          => 'none',
-			'ui_args_callback' => function () use ( $custom_post_type_object ) {
-				return array(
+			'default' => 'none',
+		)
+	);
+}
+
+Framework::register_ui(
+	static function () use ( $custom_post_types ) {
+		$panel = Framework::get_panel( 'design' );
+
+		foreach ( $custom_post_types as $custom_post_type ) {
+			$custom_post_type_object = get_post_type_object( $custom_post_type );
+			$control                 = Framework::control(
+				'select',
+				'archive-' . $custom_post_type . '-eyecatch',
+				array(
 					'label'       => __( 'Featured image position', 'snow-monkey' ),
 					'description' => sprintf(
 						/* translators: 1: archive */
@@ -33,20 +42,11 @@ foreach ( $custom_post_types as $custom_post_type ) {
 					),
 					'priority'    => 120,
 					'choices'     => Helper::eyecatch_position_choices(),
-				);
-			},
-		)
-	);
-}
+				)
+			);
 
-if ( ! is_customize_preview() ) {
-	return;
-}
-
-$panel = Framework::get_panel( 'design' );
-
-foreach ( $custom_post_types as $custom_post_type ) {
-	$section = Framework::get_section( 'design-' . $custom_post_type . '-archive' );
-	$control = Framework::get_control( 'archive-' . $custom_post_type . '-eyecatch' );
-	$control->join( $section )->join( $panel );
-}
+			$section = Framework::get_section( 'design-' . $custom_post_type . '-archive' );
+			$control->join( $section )->join( $panel );
+		}
+	}
+);

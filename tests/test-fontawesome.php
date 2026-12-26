@@ -78,9 +78,14 @@ class FontAwesome_Test extends WP_UnitTestCase {
 		$this->assertSame( 'svg-lightweight', FontAwesome\loading_method() );
 	}
 
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
 	public function test_customizer_choices_can_be_saved() {
 		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		\Inc2734\WP_Customizer_Framework\Framework::load_ui();
 		$id      = 'fontawesome-loading-method';
 		$control = \Inc2734\WP_Customizer_Framework\Framework::get_control( $id );
 		$manager = new WP_Customize_Manager();
